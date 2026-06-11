@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: ecotrack
+    env: static
+    buildCommand: ""
+    staticPublishPath: .
