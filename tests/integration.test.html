@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EcoTrack — Integration Tests</title>
+</head>
+<body>
+  <div id="test-results">Testing...</div>
+
+  <!-- Include Test Runner -->
+  <script src="test-runner.js"></script>
+
+  <!-- Iframe to run app integration -->
+  <iframe id="app-frame" style="width: 100%; height: 500px; border: 1px solid #334155; margin-top: 1.5rem; border-radius: 8px;" aria-label="EcoTrack App Frame"></iframe>
+
+  <script>
+    const iframe = document.getElementById('app-frame');
+
+    // Helper to wait for iframe to load or navigate
+    function waitFrameLoad() {
+      return new Promise((resolve) => {
+        iframe.onload = () => resolve(iframe.contentWindow);
+      });
+    }
+
+    // Helper to sleep for a bit
+    const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+    describe('EcoTrack App End-to-End Integration Flow', () => {
+      
+      it('performs complete onboarding flow successfully', async () => {
+        // 1. Point iframe to index.html and wait for load
+        iframe.src = '../index.html';
+        const win = await waitFrameLoad();
+        
+        // Reset state
+        win.AppStorage.clearAll();
+        
+        // Reload to show onboarding
+        iframe.src = '../index.html';
+        const activeWin = await waitFrameLoad();
+        await sleep(500); // let UI bind
+
+        // Check onboarding modal visible
+        const modal = activeWin.document.getElementById('onboarding-modal');
+        expect(modal.classList.contains('show')).toBeTruthy();
+
+        // Fill in name
+        const nameInput = activeWin.document.getElementById('onboard-name');
+        nameInput.value = 'E2E Tester';
+
+        // Select country
+        const countrySelect = activeWin.document.getElementById('onboard-country');
+        countrySelect.value = 'IN';
+
+        // Submit form
+        const form = activeWin.document.getElementById('onboarding-form');
+        form.dispatchEvent(new Event('submit', { bubbles: true }));
+        await sleep(600); // wait transition
+
+        // Verify onboarding hidden and navigated to calculator
+        expect(modal.classList.contains('show')).toBeFalsy();
+        expect(activeWin.location.hash).toBe('#calculator');
+      });
+
+      it('progresses through calculator and calculates carbon footprint', async () => {
+        const win = iframe.contentWindow;
+        
+        // Step 1: Transport
+        const nextBtn1 = win.document.getElementById('calc-btn-next');
+        expect(nextBtn1).toBeTruthy();
+        
+        // Move to Step 2
+        nextBtn1.click();
+        await sleep(300);
+        
+        // Step 2: Energy
+        const nextBtn2 = win.document.querySelector('#calc-step-2 #calc-btn-next');
+        nextBtn2.click();
+        await sleep(300);
+        
+        // Step 3: Diet
+        const nextBtn3 = win.document.querySelector('#calc-step-3 #calc-btn-next');
+        nextBtn3.click();
+        await sleep(300);
+        
+        // Step 4: Lifestyle - Click Calculate
+        const submitBtn = win.document.getElementById('calc-btn-submit');
+        submitBtn.click();
+        await sleep(600); // wait calculation
+
+        // Step 5: Verify results are calculated and counter is running
+        const totalNumber = win.document.getElementById('results-total-number');
+        expect(totalNumber).toBeTruthy();
+        
+        // Streak calendar should show active logs
+        const streakData = win.AppStorage.get(win.AppStorage.KEYS.STREAKS);
+        expect(streakData.current >= 1).toBeTruthy();
+
+        // First Steps achievement should be unlocked
+        const achievements = win.AppStorage.get(win.AppStorage.KEYS.ACHIEVEMENTS);
+        expect(achievements.unlocked['first-calc']).toBeTruthy();
+      });
+
+      it('navigates to dashboard and verifies comparison charts populate', async () => {
+        const win = iframe.contentWindow;
+        
+        // Navigate to dashboard
+        win.location.hash = '#dashboard';
+        await sleep(600);
+
+        // Verify charts exist
+        const breakdownChart = win.document.getElementById('breakdown-chart');
+        const trendChart = win.document.getElementById('trend-chart');
+        const comparisonChart = win.document.getElementById('comparison-chart');
+
+        expect(breakdownChart).toBeTruthy();
+        expect(trendChart).toBeTruthy();
+        expect(comparisonChart).toBeTruthy();
+      });
+
+    });
+
+    // Run tests
+    runTests();
+  </script>
+</body>
+</html>

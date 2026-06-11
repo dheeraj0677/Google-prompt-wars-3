@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EcoTrack — Calculator Unit Tests</title>
+</head>
+<body>
+  <div id="test-results">Testing...</div>
+
+  <!-- Include App source files -->
+  <script src="../js/utils.js"></script>
+  <script src="../js/calculator.js"></script>
+  
+  <!-- Include Test Runner -->
+  <script src="test-runner.js"></script>
+
+  <script>
+    describe('Calculator Core Engine', () => {
+      
+      it('validates and clamps inputs to reasonable ranges', () => {
+        const raw = {
+          carKmPerWeek: 3500, // exceeds max 2000
+          electricityKwhPerMonth: -100, // negative values not allowed
+          domesticFlightsPerYear: 'invalid-string', // invalid gets coersed to 0
+          hasSolarPanels: 'true' // converts to boolean true
+        };
+
+        const validated = Calculator.validateInputs(raw);
+        
+        expect(validated.carKmPerWeek).toBe(2000); // clamped to max
+        expect(validated.electricityKwhPerMonth).toBe(0); // clamped to positive min
+        expect(validated.domesticFlightsPerYear).toBe(0); // non-numeric gets coersed to 0
+        expect(validated.hasSolarPanels).toBe(true); // coerced to bool
+      });
+
+      it('correctly calculates carbon footprint with standard default inputs', () => {
+        const results = Calculator.calculateFootprint(Calculator.DEFAULT_INPUTS);
+        
+        expect(results.total).toBeTruthy();
+        expect(results.breakdown.transport.total).toBe(2700);
+        expect(results.breakdown.energy.total).toBe(5722);
+        expect(results.breakdown.diet.total).toBe(2700);
+        expect(results.breakdown.lifestyle.total).toBe(1200);
+        expect(results.total).toBe(12322);
+      });
+
+      it('handles zero inputs correctly without errors', () => {
+        const zeroInputs = {
+          carKmPerWeek: 0,
+          publicTransitKmPerWeek: 0,
+          domesticFlightsPerYear: 0,
+          shortHaulFlightsPerYear: 0,
+          longHaulFlightsPerYear: 0,
+          electricityKwhPerMonth: 0,
+          gasKwhPerMonth: 0,
+          heatingType: 'none',
+          hasSolarPanels: false,
+          dietType: 'vegan',
+          buyLocal: true,
+          buyOrganic: true,
+          foodWaste: 'low',
+          shoppingHabit: 'minimal',
+          recyclingHabit: 'all',
+          digitalUsage: 'low'
+        };
+
+        const results = Calculator.calculateFootprint(zeroInputs);
+        
+        expect(results.breakdown.transport.total).toBe(0);
+        expect(results.breakdown.energy.total).toBe(0);
+        // Vegan diet factor is 1100. Local (-200) + Organic (-150) = -350. 1100 - 350 = 750 kg
+        expect(results.breakdown.diet.total).toBe(750);
+        // Shopping (200) + Recycling (-200) + Digital (100) = 100 kg
+        expect(results.breakdown.lifestyle.total).toBe(100);
+        expect(results.total).toBe(850);
+      });
+
+      it('correctly computes real-world equivalents', () => {
+        const equivalents = Calculator.calculateEquivalents(2200); // 2.2 tonnes
+
+        expect(equivalents.treesNeeded).toBe(100); // 2200 / 22
+        expect(equivalents.drivingKm).toBe(11458); // 2200 / 0.192
+        expect(equivalents.phoneCharges).toBe(275000); // 2200 / 0.008
+      });
+
+      it('correctly calculates differences against averages', () => {
+        const comparisons = Calculator.compareToAverages(9400, 'US');
+
+        expect(comparisons.vsGlobal).toBe(100); // (9400 - 4700) / 4700 * 100 = 100%
+        expect(comparisons.vsNational).toBe(-38); // (9400 - 15200) / 15200 * 100 = -38.1% (round to -38)
+      });
+      
+    });
+
+    // Run tests
+    runTests();
+  </script>
+</body>
+</html>

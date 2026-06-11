@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EcoTrack — Storage Unit Tests</title>
+</head>
+<body>
+  <div id="test-results">Testing...</div>
+
+  <!-- Include App source files -->
+  <script src="../js/utils.js"></script>
+  <script src="../js/storage.js"></script>
+  
+  <!-- Include Test Runner -->
+  <script src="test-runner.js"></script>
+
+  <script>
+    describe('Storage Abstraction Layer', () => {
+      
+      // Clear storage before/after testing
+      Storage.clearAll();
+
+      it('writes and reads data key values correctly', () => {
+        const testObj = { name: 'Dheer', country: 'IN', createdAt: '2026-06-11' };
+        
+        const setSuccess = Storage.set(Storage.KEYS.USER_DATA, testObj);
+        expect(setSuccess).toBe(true);
+
+        const readVal = Storage.get(Storage.KEYS.USER_DATA);
+        expect(readVal.name).toBe('Dheer');
+        expect(readVal.country).toBe('IN');
+      });
+
+      it('safely sanitizes HTML tags from inputs to prevent XSS', () => {
+        const maliciousVal = {
+          name: '<script>alert("XSS")<\/script>Eco Warrior',
+          country: 'US'
+        };
+
+        Storage.set(Storage.KEYS.USER_DATA, maliciousVal);
+        const readVal = Storage.get(Storage.KEYS.USER_DATA);
+
+        // Script tag should be stripped out by sanitizeData
+        expect(readVal.name).toBe('alert("XSS")Eco Warrior');
+      });
+
+      it('saves calculation history entries and filters older records', () => {
+        // Reset entries
+        Storage.set(Storage.KEYS.ENTRIES, []);
+        
+        const entry1 = {
+          inputs: {},
+          results: { total: 4500 }
+        };
+        const entry2 = {
+          inputs: {},
+          results: { total: 3200 }
+        };
+
+        const saved1 = Storage.saveEntry(entry1);
+        const saved2 = Storage.saveEntry(entry2);
+
+        expect(saved1.id).toBeTruthy();
+        expect(saved2.results.total).toBe(3200);
+
+        const allEntries = Storage.get(Storage.KEYS.ENTRIES);
+        expect(allEntries.length).toBe(2);
+
+        const latest = Storage.getLatestEntry();
+        expect(latest.id).toBe(saved2.id);
+        expect(latest.results.total).toBe(3200);
+      });
+
+      it('tracks daily streaks correctly', () => {
+        // Initialize streaks
+        const yesterday = new Date();
+        yesterday.setDate(yesterday.getDate() - 1);
+        const yesterdayStr = yesterday.toISOString().split('T')[0];
+
+        const mockStreak = {
+          current: 2,
+          longest: 2,
+          lastLogDate: yesterdayStr,
+          history: [yesterdayStr]
+        };
+
+        Storage.set(Storage.KEYS.STREAKS, mockStreak);
+
+        // Update streak
+        const updated = Storage.updateStreak();
+        const todayStr = new Date().toISOString().split('T')[0];
+
+        expect(updated.current).toBe(3);
+        expect(updated.longest).toBe(3);
+        expect(updated.lastLogDate).toBe(todayStr);
+      });
+
+      it('exports and imports configuration backups successfully', () => {
+        Storage.clearAll();
+        
+        Storage.set(Storage.KEYS.USER_DATA, { name: 'Tester', country: 'UK' });
+        
+        const exportedJsonStr = Storage.exportData();
+        expect(exportedJsonStr.includes('Tester')).toBe(true);
+
+        // Wipe data
+        Storage.clearAll();
+        expect(Storage.get(Storage.KEYS.USER_DATA).name).toBe('');
+
+        // Restore
+        const importSuccess = Storage.importData(exportedJsonStr);
+        expect(importSuccess).toBe(true);
+
+        const restored = Storage.get(Storage.KEYS.USER_DATA);
+        expect(restored.name).toBe('Tester');
+      });
+      
+    });
+
+    // Run tests
+    runTests();
+  </script>
+</body>
+</html>

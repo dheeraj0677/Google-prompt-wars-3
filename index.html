@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self';">
+  <meta name="description" content="Track, understand, and reduce your carbon footprint with EcoTrack - personalized sustainability insights and gamified achievements.">
+  <title>EcoTrack — Personal Carbon Footprint Tracker</title>
+  
+  <!-- Preconnect for Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/calculator.css">
+  <link rel="stylesheet" href="css/insights.css">
+  <link rel="stylesheet" href="css/achievements.css">
+  <link rel="stylesheet" href="css/animations.css">
+  
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Skip link for accessibility -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  
+  <!-- Toast notification container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  
+  <div class="app">
+    <!-- Header & Navigation -->
+    <header class="app-header">
+      <div class="nav-container">
+        <a href="#dashboard" class="nav-brand">
+          <div class="nav-logo" aria-hidden="true">🌱</div>
+          <span class="nav-title">Eco<span>Track</span></span>
+        </a>
+        
+        <nav class="nav-links-container" aria-label="Main Navigation">
+          <ul class="nav-links" role="menubar">
+            <li role="none">
+              <a href="#dashboard" class="nav-link active" data-section="dashboard" role="menuitem">
+                <span class="nav-link-icon" aria-hidden="true">📊</span> Dashboard
+              </a>
+            </li>
+            <li role="none">
+              <a href="#calculator" class="nav-link" data-section="calculator" role="menuitem">
+                <span class="nav-link-icon" aria-hidden="true">🧮</span> Calculator
+              </a>
+            </li>
+            <li role="none">
+              <a href="#insights" class="nav-link" data-section="insights" role="menuitem">
+                <span class="nav-link-icon" aria-hidden="true">💡</span> Insights
+              </a>
+            </li>
+            <li role="none">
+              <a href="#achievements" class="nav-link" data-section="achievements" role="menuitem">
+                <span class="nav-link-icon" aria-hidden="true">🏆</span> Achievements
+              </a>
+            </li>
+          </ul>
+        </nav>
+        
+        <div class="nav-actions">
+          <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">
+            <span class="icon-sun" aria-hidden="true">☀️</span>
+            <span class="icon-moon" aria-hidden="true">🌙</span>
+          </button>
+          
+          <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+            <span>☰</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    
+    <!-- Main Content Panel -->
+    <main id="main-content" class="app-main">
+      
+      <!-- 1. DASHBOARD SECTION -->
+      <section id="dashboard-section" class="section active" aria-labelledby="dashboard-title">
+        <div class="section-header">
+          <h2 id="dashboard-title" class="section-title">Overview Dashboard</h2>
+          <p class="section-subtitle">Monitor your carbon metrics, view historical trends, and see environmental equivalents in perspective.</p>
+        </div>
+        
+        <div id="dashboard-content" class="stagger-children">
+          <!-- Dynamic Dashboard loaded by dashboard.js -->
+        </div>
+      </section>
+      
+      <!-- 2. CALCULATOR SECTION -->
+      <section id="calculator-section" class="section" aria-labelledby="calculator-title">
+        <div class="section-header">
+          <h2 id="calculator-title" class="section-title">Carbon Footprint Calculator</h2>
+          <p class="section-subtitle">Tell us about your daily transit, utility usage, dietary options, and shopping style to measure your impact.</p>
+        </div>
+        
+        <div class="calculator-container stagger-children">
+          <!-- Step Indicator -->
+          <div class="step-indicator" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
+            <div class="step active" id="calc-step-ind-1">
+              <div class="step-dot">1</div>
+              <span class="step-label">Transport</span>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step" id="calc-step-ind-2">
+              <div class="step-dot">2</div>
+              <span class="step-label">Energy</span>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step" id="calc-step-ind-3">
+              <div class="step-dot">3</div>
+              <span class="step-label">Diet</span>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step" id="calc-step-ind-4">
+              <div class="step-dot">4</div>
+              <span class="step-label">Lifestyle</span>
+            </div>
+          </div>
+          
+          <form id="calculator-form" class="calc-form" novalidate>
+            <!-- STEP 1: TRANSPORTATION -->
+            <div class="calc-step active" id="calc-step-1">
+              <div class="calc-step-header">
+                <div class="calc-step-icon" aria-hidden="true">🚗</div>
+                <h3 class="calc-step-title">Transportation Profile</h3>
+                <p class="calc-step-description">Tell us how you commute and travel throughout the year.</p>
+              </div>
+              
+              <div class="calc-card">
+                <div class="form-group">
+                  <label class="form-label">Primary Car Fuel / Engine Type</label>
+                  <div class="option-group" role="radiogroup" aria-label="Car Type">
+                    <label class="option-card selected">
+                      <input type="radio" name="carType" value="petrol" checked>
+                      <div class="option-card-icon" aria-hidden="true">🚗</div>
+                      <div class="option-card-label">Petrol</div>
+                      <div class="option-card-sublabel">Standard ICE</div>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="carType" value="diesel">
+                      <div class="option-card-icon" aria-hidden="true">🚙</div>
+                      <div class="option-card-label">Diesel</div>
+                      <div class="option-card-sublabel">Higher torque</div>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="carType" value="hybrid">
+                      <div class="option-card-icon" aria-hidden="true">🔌</div>
+                      <div class="option-card-label">Hybrid</div>
+                      <div class="option-card-sublabel">Plug-in / mild</div>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="carType" value="electric">
+                      <div class="option-card-icon" aria-hidden="true">⚡</div>
+                      <div class="option-card-label">Electric</div>
+                      <div class="option-card-sublabel">Battery EV</div>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="carType" value="none">
+                      <div class="option-card-icon" aria-hidden="true">🚶</div>
+                      <div class="option-card-label">No Car</div>
+                      <div class="option-card-sublabel">Walk / Cycle</div>
+                    </label>
+                  </div>
+                </div>
+                
+                <div class="form-group range-group">
+                  <div class="range-header">
+                    <label for="carKmPerWeek" class="form-label">Weekly Car Distance</label>
+                    <span id="carKmPerWeek-value" class="range-value" aria-live="polite">150 km/week</span>
+                  </div>
+                  <input type="range" id="carKmPerWeek" class="form-range" min="0" max="2000" step="10" value="150" aria-describedby="carKmPerWeek-hint">
+                  <div id="carKmPerWeek-hint" class="form-hint">Approximate distance driven by you per week.</div>
+                </div>
+                
+                <div class="divider"></div>
+                
+                <div class="input-grid">
+                  <div class="form-group">
+                    <label for="publicTransitType" class="form-label">Public Transit Type</label>
+                    <select id="publicTransitType" class="form-select">
+                      <option value="bus">Local Bus</option>
+                      <option value="train">National Rail</option>
+                      <option value="subway">Metro / Subway</option>
+                    </select>
+                  </div>
+                  
+                  <div class="form-group range-group">
+                    <div class="range-header">
+                      <label for="publicTransitKmPerWeek" class="form-label">Transit Distance</label>
+                      <span id="publicTransitKmPerWeek-value" class="range-value" aria-live="polite">20 km/week</span>
+                    </div>
+                    <input type="range" id="publicTransitKmPerWeek" class="form-range" min="0" max="1000" step="5" value="20">
+                  </div>
+                </div>
+                
+                <div class="divider"></div>
+                
+                <h4 class="calc-card-title">✈️ Annual Aviation Trips</h4>
+                <div class="form-group range-group">
+                  <div class="range-header">
+                    <label for="domesticFlightsPerYear" class="form-label">Domestic Flights (short hops, &lt; 500km)</label>
+                    <span id="domesticFlightsPerYear-value" class="range-value" aria-live="polite">2 flights/yr</span>
+                  </div>
+                  <input type="range" id="domesticFlightsPerYear" class="form-range" min="0" max="100" step="1" value="2">
+                </div>
+                
+                <div class="form-group range-group">
+                  <div class="range-header">
+                    <label for="shortHaulFlightsPerYear" class="form-label">Short-Haul Flights (medium, 500km–2500km)</label>
+                    <span id="shortHaulFlightsPerYear-value" class="range-value" aria-live="polite">1 flights/yr</span>
+                  </div>
+                  <input type="range" id="shortHaulFlightsPerYear" class="form-range" min="0" max="50" step="1" value="1">
+                </div>
+                
+                <div class="form-group range-group">
+                  <div class="range-header">
+                    <label for="longHaulFlightsPerYear" class="form-label">Long-Haul Flights (intercontinental, &gt; 2500km)</label>
+                    <span id="longHaulFlightsPerYear-value" class="range-value" aria-live="polite">0 flights/yr</span>
+                  </div>
+                  <input type="range" id="longHaulFlightsPerYear" class="form-range" min="0" max="30" step="1" value="0">
+                </div>
+              </div>
+              
+              <div class="calc-nav">
+                <span class="calc-nav-info">Step 1 of 4</span>
+                <button type="button" class="btn btn-primary" id="calc-btn-next">Next Step ➡️</button>
+              </div>
+            </div>
+            
+            <!-- STEP 2: ENERGY -->
+            <div class="calc-step" id="calc-step-2">
+              <div class="calc-step-header">
+                <div class="calc-step-icon" aria-hidden="true">⚡</div>
+                <h3 class="calc-step-title">Home Utility Profile</h3>
+                <p class="calc-step-description">Tell us about your household energy usage and heating sources.</p>
+              </div>
+              
+              <div class="calc-card">
+                <div class="form-group range-group">
+                  <div class="range-header">
+                    <label for="electricityKwhPerMonth" class="form-label">Electricity Consumption</label>
+                    <span id="electricityKwhPerMonth-value" class="range-value" aria-live="polite">900 kWh/mo</span>
+                  </div>
+                  <input type="range" id="electricityKwhPerMonth" class="form-range" min="0" max="5000" step="50" value="900">
+                  <div class="form-hint">National average household electricity is around 900 kWh/month.</div>
+                </div>
+                
+                <div class="form-group range-group">
+                  <div class="range-header">
+                    <label for="gasKwhPerMonth" class="form-label">Natural Gas Usage</label>
+                    <span id="gasKwhPerMonth-value" class="range-value" aria-live="polite">500 kWh/mo</span>
+                  </div>
+                  <input type="range" id="gasKwhPerMonth" class="form-range" min="0" max="5000" step="50" value="500">
+                </div>
+                
+                <div class="divider"></div>
+                
+                <div class="form-group">
+                  <label class="form-label">Primary Heating System Fuel</label>
+                  <div class="option-group" role="radiogroup" aria-label="Heating Fuel">
+                    <label class="option-card selected">
+                      <input type="radio" name="heatingType" value="gas" checked>
+                      <div class="option-card-icon" aria-hidden="true">🔥</div>
+                      <div class="option-card-label">Natural Gas</div>
+                      <div class="option-card-sublabel">Standard boiler</div>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="heatingType" value="electric">
+                      <div class="option-card-icon" aria-hidden="true">🔌</div>
+                      <div class="option-card-label">Electric Resistance</div>
+                      <div class="option-card-sublabel">Baseboard / space</div>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="heatingType" value="heatPump">
+                      <div class="option-card-icon" aria-hidden="true">🏠</div>
+                      <div class="option-card-label">Heat Pump</div>
+                      <div class="option-card-sublabel">High efficiency</div>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="heatingType" value="oil">
+                      <div class="option-card-icon" aria-hidden="true">🛢️</div>
+                      <div class="option-card-label">Heating Oil</div>
+                      <div class="option-card-sublabel">Boiler / furnace</div>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="heatingType" value="wood">
+                      <div class="option-card-icon" aria-hidden="true">🪵</div>
+                      <div class="option-card-label">Wood Biomass</div>
+                      <div class="option-card-sublabel">Stove / pellet</div>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="heatingType" value="none">
+                      <div class="option-card-icon" aria-hidden="true">❄️</div>
+                      <div class="option-card-label">No Heating</div>
+                      <div class="option-card-sublabel">Ambient climate</div>
+                    </label>
+                  </div>
+                </div>
+                
+                <div class="divider"></div>
+                
+                <div class="form-group">
+                  <label class="toggle" for="hasSolarPanels">
+                    <input type="checkbox" id="hasSolarPanels" class="toggle-input">
+                    <span class="toggle-slider"></span>
+                    <span class="toggle-label">My home uses Solar Panels (reduces grid electric emission factors by 60%)</span>
+                  </label>
+                </div>
+              </div>
+              
+              <div class="calc-nav">
+                <button type="button" class="btn btn-secondary" id="calc-btn-prev">⬅️ Back</button>
+                <span class="calc-nav-info">Step 2 of 4</span>
+                <button type="button" class="btn btn-primary" id="calc-btn-next">Next Step ➡️</button>
+              </div>
+            </div>
+            
+            <!-- STEP 3: DIET & FOOD -->
+            <div class="calc-step" id="calc-step-3">
+              <div class="calc-step-header">
+                <div class="calc-step-icon" aria-hidden="true">🍽️</div>
+                <h3 class="calc-step-title">Dietary Profile</h3>
+                <p class="calc-step-description">Your food choices contribute significantly to global emissions.</p>
+              </div>
+              
+              <div class="calc-card">
+                <div class="form-group">
+                  <label class="form-label">Typical Daily Diet Type</label>
+                  <div class="option-group" role="radiogroup" aria-label="Diet Type">
+                    <label class="option-card">
+                      <input type="radio" name="dietType" value="heavyMeat">
+                      <div class="option-card-icon" aria-hidden="true">🥩</div>
+                      <div class="option-card-label">Heavy Meat</div>
+                      <div class="option-card-sublabel">Daily beef/pork</div>
+                    </label>
+                    <label class="option-card selected">
+                      <input type="radio" name="dietType" value="mediumMeat" checked>
+                      <div class="option-card-icon" aria-hidden="true">🍗</div>
+                      <div class="option-card-label">Medium Meat</div>
+                      <div class="option-card-sublabel">Meat 3-5x/week</div>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="dietType" value="lightMeat">
+                      <div class="option-card-icon" aria-hidden="true">🍖</div>
+                      <div class="option-card-label">Light Meat</div>
+                      <div class="option-card-sublabel">Meat 1-2x/week</div>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="dietType" value="pescatarian">
+                      <div class="option-card-icon" aria-hidden="true">🐟</div>
+                      <div class="option-card-label">Pescatarian</div>
+                      <div class="option-card-sublabel">Fish, no red meat</div>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="dietType" value="vegetarian">
+                      <div class="option-card-icon" aria-hidden="true">🥦</div>
+                      <div class="option-card-label">Vegetarian</div>
+                      <div class="option-card-sublabel">No meat or fish</div>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="dietType" value="vegan">
+                      <div class="option-card-icon" aria-hidden="true">🥑</div>
+                      <div class="option-card-label">Vegan</div>
+                      <div class="option-card-sublabel">Plant-based only</div>
+                    </label>
+                  </div>
+                </div>
+                
+                <div class="divider"></div>
+                
+                <div class="form-group flex flex-col gap-4">
+                  <label class="toggle" for="buyLocal">
+                    <input type="checkbox" id="buyLocal" class="toggle-input">
+                    <span class="toggle-slider"></span>
+                    <span class="toggle-label">I try to prioritize Local / Seasonal food (reduces food carbon output)</span>
+                  </label>
+                  
+                  <label class="toggle" for="buyOrganic">
+                    <input type="checkbox" id="buyOrganic" class="toggle-input">
+                    <span class="toggle-slider"></span>
+                    <span class="toggle-label">I choose Organic certified products when possible</span>
+                  </label>
+                </div>
+                
+                <div class="divider"></div>
+                
+                <div class="form-group">
+                  <label class="form-label">Food Waste Levels</label>
+                  <div class="option-group" role="radiogroup" aria-label="Food Waste">
+                    <label class="option-card">
+                      <input type="radio" name="foodWaste" value="low">
+                      <div class="option-card-icon" aria-hidden="true">✅</div>
+                      <div class="option-card-label">Low</div>
+                      <div class="option-card-sublabel">Plan well, no waste</div>
+                    </label>
+                    <label class="option-card selected">
+                      <input type="radio" name="foodWaste" value="average" checked>
+                      <div class="option-card-icon" aria-hidden="true">🗑️</div>
+                      <div class="option-card-label">Average</div>
+                      <div class="option-card-sublabel">Throw some leftovers</div>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="foodWaste" value="high">
+                      <div class="option-card-icon" aria-hidden="true">⚠️</div>
+                      <div class="option-card-label">High</div>
+                      <div class="option-card-sublabel">Spoiled foods often</div>
+                    </label>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="calc-nav">
+                <button type="button" class="btn btn-secondary" id="calc-btn-prev">⬅️ Back</button>
+                <span class="calc-nav-info">Step 3 of 4</span>
+                <button type="button" class="btn btn-primary" id="calc-btn-next">Next Step ➡️</button>
+              </div>
+            </div>
+            
+            <!-- STEP 4: LIFESTYLE & CONSUMPTION -->
+            <div class="calc-step" id="calc-step-4">
+              <div class="calc-step-header">
+                <div class="calc-step-icon" aria-hidden="true">🛍️</div>
+                <h3 class="calc-step-title">Lifestyle & Consumption</h3>
+                <p class="calc-step-description">Finally, let's explore your shopping, waste management, and digital consumption habits.</p>
+              </div>
+              
+              <div class="calc-card">
+                <div class="form-group">
+                  <label class="form-label">Shopping Habits (Clothing, Electronics, Furniture)</label>
+                  <div class="option-group" role="radiogroup" aria-label="Shopping Habits">
+                    <label class="option-card">
+                      <input type="radio" name="shoppingHabit" value="minimal">
+                      <div class="option-card-icon" aria-hidden="true">🌱</div>
+                      <div class="option-card-label">Minimalist</div>
+                      <div class="option-card-sublabel">Only essentials</div>
+                    </label>
+                    <label class="option-card selected">
+                      <input type="radio" name="shoppingHabit" value="average" checked>
+                      <div class="option-card-icon" aria-hidden="true">🛒</div>
+                      <div class="option-card-label">Average</div>
+                      <div class="option-card-sublabel">Normal purchasing</div>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="shoppingHabit" value="frequent">
+                      <div class="option-card-icon" aria-hidden="true">🛍️</div>
+                      <div class="option-card-label">Frequent</div>
+                      <div class="option-card-sublabel">Weekly purchases</div>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="shoppingHabit" value="excessive">
+                      <div class="option-card-icon" aria-hidden="true">👑</div>
+                      <div class="option-card-label">Excessive</div>
+                      <div class="option-card-sublabel">Fast fashion / gadgets</div>
+                    </label>
+                  </div>
+                </div>
+                
+                <div class="divider"></div>
+                
+                <div class="form-group">
+                  <label class="form-label">Waste Recycling Habits</label>
+                  <div class="option-group" role="radiogroup" aria-label="Recycling Habits">
+                    <label class="option-card">
+                      <input type="radio" name="recyclingHabit" value="none">
+                      <div class="option-card-icon" aria-hidden="true">🗑️</div>
+                      <div class="option-card-label">None</div>
+                      <div class="option-card-sublabel">All to landfills</div>
+                    </label>
+                    <label class="option-card selected">
+                      <input type="radio" name="recyclingHabit" value="some" checked>
+                      <div class="option-card-icon" aria-hidden="true">📦</div>
+                      <div class="option-card-label">Some</div>
+                      <div class="option-card-sublabel">Recycle paper/plastic</div>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="recyclingHabit" value="most">
+                      <div class="option-card-icon" aria-hidden="true">♻️</div>
+                      <div class="option-card-label">Most</div>
+                      <div class="option-card-sublabel">Sort everything</div>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="recyclingHabit" value="all">
+                      <div class="option-card-icon" aria-hidden="true">🌟</div>
+                      <div class="option-card-label">Zero Waste</div>
+                      <div class="option-card-sublabel">Recycle + compost</div>
+                    </label>
+                  </div>
+                </div>
+                
+                <div class="divider"></div>
+                
+                <div class="form-group">
+                  <label class="form-label">Digital Footprint (Streaming, Cloud, Gaming)</label>
+                  <div class="option-group" role="radiogroup" aria-label="Digital Footprint">
+                    <label class="option-card">
+                      <input type="radio" name="digitalUsage" value="low">
+                      <div class="option-card-icon" aria-hidden="true">📱</div>
+                      <div class="option-card-label">Light</div>
+                      <div class="option-card-sublabel">Low screen time</div>
+                    </label>
+                    <label class="option-card selected">
+                      <input type="radio" name="digitalUsage" value="average" checked>
+                      <div class="option-card-icon" aria-hidden="true">💻</div>
+                      <div class="option-card-label">Average</div>
+                      <div class="option-card-sublabel">Streaming/social</div>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="digitalUsage" value="heavy">
+                      <div class="option-card-icon" aria-hidden="true">🎮</div>
+                      <div class="option-card-label">Heavy</div>
+                      <div class="option-card-sublabel">Ultra-HD / gaming</div>
+                    </label>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="calc-nav">
+                <button type="button" class="btn btn-secondary" id="calc-btn-prev">⬅️ Back</button>
+                <span class="calc-nav-info">Step 4 of 4</span>
+                <button type="button" class="btn btn-primary animate-glow" id="calc-btn-submit">🎉 Calculate Footprint</button>
+              </div>
+            </div>
+            
+            <!-- STEP 5: RESULTS SCREEN -->
+            <div class="calc-step" id="calc-step-5">
+              <div class="results-summary animate-scale-in">
+                <div class="results-total">
+                  <span id="results-total-number">0</span>
+                  <span class="results-unit"> kg CO₂e</span>
+                </div>
+                <div class="results-unit">Per Year</div>
+                <div class="results-label" id="results-context-text">Calculating your carbon profile...</div>
+              </div>
+              
+              <div class="grid grid-4" style="margin-bottom: var(--space-8);">
+                <div class="stat-card">
+                  <div class="stat-icon transport" aria-hidden="true">🚗</div>
+                  <div class="stat-value" id="res-val-transport">0 kg</div>
+                  <div class="stat-label">Transport</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon energy" aria-hidden="true">⚡</div>
+                  <div class="stat-value" id="res-val-energy">0 kg</div>
+                  <div class="stat-label">Home Energy</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon diet" aria-hidden="true">🍽️</div>
+                  <div class="stat-value" id="res-val-diet">0 kg</div>
+                  <div class="stat-label">Diet & Food</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon lifestyle" aria-hidden="true">🛍️</div>
+                  <div class="stat-value" id="res-val-lifestyle">0 kg</div>
+                  <div class="stat-label">Lifestyle</div>
+                </div>
+              </div>
+              
+              <div class="flex flex-wrap gap-4 justify-center" style="margin-top: var(--space-8);">
+                <button type="button" class="btn btn-secondary" id="calc-btn-restart">🔂 Recalculate</button>
+                <a href="#dashboard" class="btn btn-primary">📊 View Dashboard & Charts</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+      
+      <!-- 3. INSIGHTS SECTION -->
+      <section id="insights-section" class="section" aria-labelledby="insights-title">
+        <div class="section-header">
+          <h2 id="insights-title" class="section-title">Personal Reduction Insights</h2>
+          <p class="section-subtitle">Tailored tips sorted by impact and effort, complete with "what-if" models to guide your lifestyle changes.</p>
+        </div>
+        
+        <div id="insights-content">
+          <!-- Dynamic recommendations loaded by insights.js -->
+        </div>
+      </section>
+      
+      <!-- 4. ACHIEVEMENTS SECTION -->
+      <section id="achievements-section" class="section" aria-labelledby="achievements-title">
+        <div class="section-header">
+          <h2 id="achievements-title" class="section-title">Progress & Gamification</h2>
+          <p class="section-subtitle">Earn levels, track activity streaks, unlock sustainability badges, and challenge yourself.</p>
+        </div>
+        
+        <div id="achievements-content">
+          <!-- Dynamic streaks and badges loaded by achievements.js -->
+        </div>
+      </section>
+      
+    </main>
+    
+    <!-- Footer containing Profile management actions -->
+    <footer class="app-footer">
+      <div class="nav-container flex flex-wrap items-center justify-between gap-4" style="border: none; padding: 0;">
+        <div>
+          EcoTrack — Helping you reduce your carbon footprint, step-by-step.
+        </div>
+        <div class="flex gap-4 items-center flex-wrap">
+          <div class="flex items-center gap-2">
+            <label for="footer-country-select" class="form-label" style="margin-bottom: 0; font-size: var(--fs-xs); color: var(--text-secondary);">Country:</label>
+            <select id="footer-country-select" class="form-select" style="padding: var(--space-1) var(--space-6) var(--space-1) var(--space-2); font-size: var(--fs-xs); width: auto; height: auto; display: inline-block;">
+              <!-- Loaded dynamically by App.js -->
+            </select>
+          </div>
+          
+          <button id="btn-export-data" class="btn btn-ghost btn-sm" style="padding: var(--space-2) var(--space-3);" aria-label="Export profile data as JSON">💾 Export Data</button>
+          
+          <label class="btn btn-ghost btn-sm" style="cursor: pointer; padding: var(--space-2) var(--space-3);" aria-label="Import profile data from JSON">
+            🔄 Import Data
+            <input type="file" id="import-file-input" accept=".json" style="display: none;">
+          </label>
+        </div>
+      </div>
+    </footer>
+  </div>
+  
+  <!-- Onboarding Welcome Modal -->
+  <div id="onboarding-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="onboard-title" aria-hidden="true">
+    <div class="modal-card">
+      <div class="calc-step-icon" aria-hidden="true">🌱</div>
+      <h2 id="onboard-title" class="section-title" style="margin-bottom: var(--space-3);">Welcome to EcoTrack</h2>
+      <p style="color: var(--text-secondary); margin-bottom: var(--space-6); font-size: var(--fs-sm);">
+        Let's start your journey to a lower carbon footprint. Introduce yourself and pick your baseline country average.
+      </p>
+      
+      <form id="onboarding-form">
+        <div class="form-group">
+          <label for="onboard-name" class="form-label">What is your name?</label>
+          <input type="text" id="onboard-name" class="form-input" placeholder="Enter your name" required autocomplete="name">
+        </div>
+        
+        <div class="form-group" style="margin-bottom: var(--space-8);">
+          <label for="onboard-country" class="form-label">Select your country (for average footprint comparison)</label>
+          <select id="onboard-country" class="form-select" required>
+            <!-- Loaded dynamically by App.js from Calculator.AVERAGES -->
+          </select>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Get Started 🚀</button>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Javascript Modules -->
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/accessibility.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/insights.js"></script>
+  <script src="js/achievements.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

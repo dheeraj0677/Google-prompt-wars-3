@@ -1,0 +1,316 @@
+/* ============================================================
+   EcoTrack Dashboard Styles
+   Summary cards, chart containers, comparison section.
+   ============================================================ */
+
+/* ── Dashboard Overview ──────────────────────────────────────── */
+.dashboard-overview {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-5);
+  margin-bottom: var(--space-8);
+}
+
+/* ── Total Footprint Hero Card ───────────────────────────────── */
+.hero-stat {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, var(--color-primary-600), var(--color-primary-800));
+  border-radius: var(--radius-2xl);
+  padding: var(--space-8);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-stat::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.hero-stat::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: -10%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.hero-stat-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+
+.hero-stat-left {
+  flex: 1;
+  min-width: 250px;
+}
+
+.hero-stat-label {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  opacity: 0.85;
+  margin-bottom: var(--space-2);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-wide);
+}
+
+.hero-stat-value {
+  font-size: var(--fs-4xl);
+  font-weight: var(--fw-extrabold);
+  line-height: 1;
+  margin-bottom: var(--space-1);
+}
+
+.hero-stat-unit {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-normal);
+  opacity: 0.7;
+}
+
+.hero-stat-comparison {
+  font-size: var(--fs-sm);
+  opacity: 0.85;
+  margin-top: var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.hero-stat-right {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.hero-mini-stat {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4) var(--space-5);
+  min-width: 140px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hero-mini-stat-icon {
+  font-size: var(--fs-xl);
+  margin-bottom: var(--space-2);
+}
+
+.hero-mini-stat-value {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+}
+
+.hero-mini-stat-label {
+  font-size: var(--fs-xs);
+  opacity: 0.7;
+  margin-top: var(--space-1);
+}
+
+/* ── Chart Section ───────────────────────────────────────────── */
+.dashboard-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+}
+
+.chart-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-card);
+}
+
+.chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-5);
+}
+
+.chart-title {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+}
+
+.chart-container {
+  position: relative;
+  width: 100%;
+  max-height: 300px;
+}
+
+.chart-container canvas {
+  width: 100% !important;
+  max-height: 300px;
+}
+
+/* ── Comparison Section ──────────────────────────────────────── */
+.comparison-section {
+  margin-bottom: var(--space-8);
+}
+
+.comparison-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.comparison-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.comparison-label {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text-secondary);
+  min-width: 120px;
+  text-align: right;
+}
+
+.comparison-bar-container {
+  flex: 1;
+  height: 28px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  position: relative;
+}
+
+.comparison-bar {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 1s ease-out;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: var(--space-3);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  color: white;
+  min-width: fit-content;
+}
+
+.comparison-bar.user {
+  background: linear-gradient(90deg, var(--color-primary-400), var(--color-primary-600));
+}
+
+.comparison-bar.national {
+  background: linear-gradient(90deg, var(--color-secondary-400), var(--color-secondary-600));
+}
+
+.comparison-bar.global {
+  background: linear-gradient(90deg, var(--color-accent-400), var(--color-accent-600));
+}
+
+.comparison-value {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+  min-width: 80px;
+}
+
+/* ── Equivalency Cards ───────────────────────────────────────── */
+.equivalency-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.equivalency-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  text-align: center;
+  transition: all var(--transition-base);
+}
+
+.equivalency-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.equivalency-icon {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-3);
+}
+
+.equivalency-value {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+}
+
+.equivalency-label {
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+  margin-top: var(--space-1);
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .dashboard-overview {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-stat {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-charts {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-stat {
+    padding: var(--space-6);
+  }
+
+  .hero-stat-value {
+    font-size: var(--fs-3xl);
+  }
+
+  .hero-stat-content {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-stat-right {
+    flex-direction: column;
+  }
+
+  .comparison-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .comparison-label {
+    text-align: left;
+    min-width: auto;
+  }
+}

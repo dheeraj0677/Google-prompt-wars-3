@@ -1,0 +1,301 @@
+/* ============================================================
+   EcoTrack Insights Styles
+   Personalized recommendations, what-if scenarios, tips.
+   ============================================================ */
+
+/* ── Insights Layout ─────────────────────────────────────────── */
+.insights-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+}
+
+/* ── Recommendation Cards ────────────────────────────────────── */
+.recommendation-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.recommendation-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  display: flex;
+  gap: var(--space-4);
+  transition: all var(--transition-base);
+  cursor: default;
+}
+
+.recommendation-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.recommendation-card.completed {
+  opacity: 0.6;
+  background: var(--bg-tertiary);
+}
+
+.recommendation-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-xl);
+  flex-shrink: 0;
+}
+
+.recommendation-icon.high-impact {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--color-primary-600);
+}
+
+.recommendation-icon.medium-impact {
+  background: rgba(14, 165, 233, 0.1);
+  color: var(--color-secondary-600);
+}
+
+.recommendation-icon.low-impact {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--color-accent-600);
+}
+
+.recommendation-content {
+  flex: 1;
+}
+
+.recommendation-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.recommendation-title {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+}
+
+.recommendation-impact {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.recommendation-impact.high {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--color-primary-600);
+}
+
+.recommendation-impact.medium {
+  background: rgba(14, 165, 233, 0.1);
+  color: var(--color-secondary-600);
+}
+
+.recommendation-impact.low {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--color-accent-600);
+}
+
+.recommendation-description {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  line-height: var(--lh-relaxed);
+  margin-bottom: var(--space-3);
+}
+
+.recommendation-savings {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--color-primary-600);
+  font-weight: var(--fw-semibold);
+}
+
+[data-theme="dark"] .recommendation-savings {
+  color: var(--color-primary-400);
+}
+
+.recommendation-actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+/* ── What-If Scenarios ───────────────────────────────────────── */
+.whatif-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-card);
+}
+
+.whatif-title {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.whatif-description {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-6);
+}
+
+.whatif-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.whatif-item {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  transition: all var(--transition-fast);
+}
+
+.whatif-item:hover {
+  background: var(--bg-tertiary);
+}
+
+.whatif-icon {
+  font-size: var(--fs-2xl);
+  flex-shrink: 0;
+}
+
+.whatif-content {
+  flex: 1;
+}
+
+.whatif-action {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-1);
+}
+
+.whatif-result {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+
+.whatif-savings {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary-600);
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .whatif-savings {
+  color: var(--color-primary-400);
+}
+
+/* ── Reduction Goal ──────────────────────────────────────────── */
+.goal-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  margin-top: var(--space-6);
+}
+
+.goal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+.goal-title {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+}
+
+.goal-percentage {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary-600);
+}
+
+.goal-details {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-3);
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+}
+
+/* ── Filter Tags ─────────────────────────────────────────────── */
+.filter-tags {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.filter-tag {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-primary);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.filter-tag:hover {
+  border-color: var(--color-primary-300);
+  color: var(--text-primary);
+}
+
+.filter-tag.active {
+  background: var(--color-primary-500);
+  border-color: var(--color-primary-500);
+  color: white;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .insights-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .recommendation-card {
+    flex-direction: column;
+  }
+
+  .recommendation-header {
+    flex-direction: column;
+  }
+
+  .whatif-item {
+    flex-direction: column;
+    text-align: center;
+  }
+}

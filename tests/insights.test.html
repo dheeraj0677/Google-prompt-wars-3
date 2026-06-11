@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EcoTrack — Insights Unit Tests</title>
+</head>
+<body>
+  <div id="test-results">Testing...</div>
+
+  <!-- Include App source files -->
+  <script src="../js/utils.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/accessibility.js"></script>
+  <script src="../js/calculator.js"></script>
+  <script src="../js/achievements.js"></script>
+  <script src="../js/insights.js"></script>
+  
+  <!-- Include Test Runner -->
+  <script src="test-runner.js"></script>
+
+  <script>
+    describe('Insights Engine', () => {
+      
+      // Setup clean storage context
+      Storage.clearAll();
+
+      const userInputs = {
+        carType: 'petrol',
+        carKmPerWeek: 300, // high car usage
+        publicTransitKmPerWeek: 10,
+        publicTransitType: 'bus',
+        domesticFlightsPerYear: 0,
+        shortHaulFlightsPerYear: 0,
+        longHaulFlightsPerYear: 2, // has flight usage
+        electricityKwhPerMonth: 800,
+        gasKwhPerMonth: 100,
+        heatingType: 'gas',
+        hasSolarPanels: false, // candidate for solar
+        dietType: 'heavyMeat', // candidate for diet reduction
+        buyLocal: false,
+        buyOrganic: false,
+        foodWaste: 'average',
+        shoppingHabit: 'average',
+        recyclingHabit: 'some',
+        digitalUsage: 'average'
+      };
+
+      it('filters recommended tips based on applicability rules', () => {
+        const recommendations = Insights.getRecommendations(userInputs);
+        
+        // Should recommend switching to EV (since carType is petrol)
+        const switchEvTip = recommendations.find(r => r.id === 'switch-ev');
+        expect(switchEvTip).toBeTruthy();
+
+        // Should NOT recommend switching to hybrid (even though condition fits, let's see: condition is petrol or diesel, so it will recommend, but it won't recommend if they already have an electric car!)
+        const petrolInputs = { ...userInputs, carType: 'electric' };
+        const recommendationsEvUser = Insights.getRecommendations(petrolInputs);
+        const switchEvTip2 = recommendationsEvUser.find(r => r.id === 'switch-ev');
+        expect(switchEvTip2).toBeFalsy(); // electric user does not need EV tip
+      });
+
+      it('ranks suggestions based on high impact × feasibility score', () => {
+        const recommendations = Insights.getRecommendations(userInputs);
+        
+        // First few recommendations should be high impact (EV, Solar, Meat reduction, tariff etc.)
+        expect(recommendations.length > 0).toBeTruthy();
+        
+        // Verify they are sorted (uncompleted ones first, then by score descending)
+        for (let i = 0; i < recommendations.length - 1; i++) {
+          if (recommendations[i].completed === recommendations[i+1].completed) {
+            const score1 = recommendations[i].impactScore * recommendations[i].feasibilityScore;
+            const score2 = recommendations[i+1].impactScore * recommendations[i+1].feasibilityScore;
+            expect(score1 >= score2).toBeTruthy();
+          }
+        }
+      });
+
+      it('excludes completed recommendations from total reduction potential calculations', () => {
+        const initialSavings = Insights.getTotalPotentialSavings(userInputs);
+        
+        // Complete the top tip
+        const recommendations = Insights.getRecommendations(userInputs);
+        const topTipId = recommendations[0].id;
+        
+        Insights.completeTip(topTipId);
+        
+        const currentRecommendations = Insights.getRecommendations(userInputs);
+        const tipObject = currentRecommendations.find(r => r.id === topTipId);
+        expect(tipObject.completed).toBe(true);
+
+        const newSavings = Insights.getTotalPotentialSavings(userInputs);
+        expect(newSavings).toBe(initialSavings - tipObject.savingsKg);
+      });
+
+      it('generates what-if scenario saving numbers correctly', () => {
+        const totalKg = 12000;
+        const scenarios = Insights.getWhatIfScenarios(userInputs, totalKg);
+        
+        expect(scenarios.length > 0).toBeTruthy();
+        
+        // Top scenario should show a valid savings number
+        expect(scenarios[0].savings > 0).toBeTruthy();
+        expect(scenarios[0].action).toBeTruthy();
+        expect(scenarios[0].result).toBeTruthy();
+      });
+      
+    });
+
+    // Run tests
+    runTests();
+  </script>
+</body>
+</html>

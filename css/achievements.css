@@ -1,0 +1,386 @@
+/* ============================================================
+   EcoTrack Achievements Styles
+   Eco score, levels, badges, streaks, challenges.
+   ============================================================ */
+
+/* ── Achievements Layout ─────────────────────────────────────── */
+.achievements-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+}
+
+/* ── Eco Score Card ──────────────────────────────────────────── */
+.eco-score-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-8);
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+
+.eco-score-ring {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  margin: 0 auto var(--space-5);
+}
+
+.eco-score-ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.eco-score-ring-bg {
+  fill: none;
+  stroke: var(--bg-tertiary);
+  stroke-width: 10;
+}
+
+.eco-score-ring-fill {
+  fill: none;
+  stroke: var(--color-primary-500);
+  stroke-width: 10;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.5s ease-out;
+}
+
+.eco-score-value {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.eco-score-number {
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-extrabold);
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.eco-score-max {
+  font-size: var(--fs-sm);
+  color: var(--text-tertiary);
+}
+
+.eco-level {
+  margin-top: var(--space-4);
+}
+
+.eco-level-name {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary-600);
+  margin-bottom: var(--space-2);
+}
+
+[data-theme="dark"] .eco-level-name {
+  color: var(--color-primary-400);
+}
+
+.eco-level-progress {
+  font-size: var(--fs-sm);
+  color: var(--text-tertiary);
+  margin-bottom: var(--space-3);
+}
+
+.eco-level-bar {
+  max-width: 240px;
+  margin: 0 auto;
+}
+
+/* ── Streak Section ──────────────────────────────────────────── */
+.streak-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-card);
+}
+
+.streak-display {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.streak-flame {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.streak-info {
+  flex: 1;
+}
+
+.streak-count {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+}
+
+.streak-label {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+
+.streak-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-2);
+}
+
+.streak-day {
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  transition: all var(--transition-fast);
+}
+
+.streak-day.inactive {
+  background: var(--bg-tertiary);
+  color: var(--text-tertiary);
+}
+
+.streak-day.active {
+  background: var(--color-primary-500);
+  color: white;
+}
+
+.streak-day.today {
+  border: 2px solid var(--color-primary-500);
+  background: var(--color-primary-50);
+  color: var(--color-primary-600);
+}
+
+[data-theme="dark"] .streak-day.today {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--color-primary-400);
+}
+
+.streak-day.future {
+  background: transparent;
+  border: 1px dashed var(--border-primary);
+  color: var(--text-tertiary);
+}
+
+/* ── Achievements Grid ───────────────────────────────────────── */
+.achievements-section {
+  grid-column: 1 / -1;
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-4);
+}
+
+.achievement-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.achievement-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.achievement-card.locked {
+  opacity: 0.5;
+}
+
+.achievement-card.unlocked {
+  border-color: var(--color-primary-200);
+}
+
+.achievement-card.unlocked::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary-400), var(--color-primary-600));
+}
+
+.achievement-card.just-unlocked {
+  animation: glowPulse 1.5s ease-in-out 2;
+}
+
+.achievement-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-2xl);
+  flex-shrink: 0;
+  background: var(--bg-tertiary);
+}
+
+.achievement-card.unlocked .achievement-icon {
+  background: var(--color-primary-50);
+}
+
+[data-theme="dark"] .achievement-card.unlocked .achievement-icon {
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.achievement-info {
+  flex: 1;
+}
+
+.achievement-name {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-1);
+}
+
+.achievement-desc {
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+  line-height: var(--lh-relaxed);
+}
+
+.achievement-date {
+  font-size: var(--fs-xs);
+  color: var(--color-primary-500);
+  margin-top: var(--space-2);
+  font-weight: var(--fw-medium);
+}
+
+.achievement-lock {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--text-tertiary);
+}
+
+/* ── Challenges ──────────────────────────────────────────────── */
+.challenges-section {
+  grid-column: 1 / -1;
+  margin-top: var(--space-2);
+}
+
+.challenge-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-4);
+}
+
+.challenge-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-card);
+  transition: all var(--transition-base);
+}
+
+.challenge-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.challenge-card.active-challenge {
+  border-color: var(--color-primary-300);
+}
+
+.challenge-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.challenge-emoji {
+  font-size: var(--fs-2xl);
+}
+
+.challenge-title {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+}
+
+.challenge-duration {
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+  margin-top: var(--space-1);
+}
+
+.challenge-description {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-4);
+  line-height: var(--lh-relaxed);
+}
+
+.challenge-progress {
+  margin-bottom: var(--space-3);
+}
+
+.challenge-progress-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+}
+
+.challenge-reward {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--color-accent-600);
+  font-weight: var(--fw-semibold);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-secondary);
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .achievements-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .eco-score-card {
+    padding: var(--space-6);
+  }
+
+  .eco-score-ring {
+    width: 150px;
+    height: 150px;
+  }
+
+  .achievements-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .challenge-list {
+    grid-template-columns: 1fr;
+  }
+}
