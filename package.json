@@ -4,7 +4,7 @@
   "description": "Carbon Footprint Tracker",
   "main": "index.html",
   "scripts": {
-    "start": "serve . -p ${PORT:-8080}",
+    "start": "serve -s .",
     "build": "echo \"No build required\""
   },
   "dependencies": {
