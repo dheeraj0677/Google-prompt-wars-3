@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';">
   <meta name="description" content="Track, understand, and reduce your carbon footprint with EcoTrack - personalized sustainability insights and gamified achievements.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
   <title>EcoTrack — Personal Carbon Footprint Tracker</title>
+  <link rel="icon" href="data:,">
   <!-- CSS Stylesheets -->
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
@@ -611,7 +612,7 @@
           
           <label for="import-file-input" class="btn btn-ghost btn-sm btn-footer">
             🔄 Import Data
-            <input type="file" id="import-file-input" accept=".json" style="display: none;">
+            <input type="file" id="import-file-input" accept=".json" hidden>
           </label>
         </div>
       </div>
