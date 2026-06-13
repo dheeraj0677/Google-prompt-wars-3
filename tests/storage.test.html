@@ -18,15 +18,15 @@
     describe('Storage Abstraction Layer', () => {
       
       // Clear storage before/after testing
-      Storage.clearAll();
+      AppStorage.clearAll();
 
       it('writes and reads data key values correctly', () => {
         const testObj = { name: 'Dheer', country: 'IN', createdAt: '2026-06-11' };
         
-        const setSuccess = Storage.set(Storage.KEYS.USER_DATA, testObj);
+        const setSuccess = AppStorage.set(AppStorage.KEYS.USER_DATA, testObj);
         expect(setSuccess).toBe(true);
 
-        const readVal = Storage.get(Storage.KEYS.USER_DATA);
+        const readVal = AppStorage.get(AppStorage.KEYS.USER_DATA);
         expect(readVal.name).toBe('Dheer');
         expect(readVal.country).toBe('IN');
       });
@@ -37,8 +37,8 @@
           country: 'US'
         };
 
-        Storage.set(Storage.KEYS.USER_DATA, maliciousVal);
-        const readVal = Storage.get(Storage.KEYS.USER_DATA);
+        AppStorage.set(AppStorage.KEYS.USER_DATA, maliciousVal);
+        const readVal = AppStorage.get(AppStorage.KEYS.USER_DATA);
 
         // Script tag should be stripped out by sanitizeData
         expect(readVal.name).toBe('alert("XSS")Eco Warrior');
@@ -46,7 +46,7 @@
 
       it('saves calculation history entries and filters older records', () => {
         // Reset entries
-        Storage.set(Storage.KEYS.ENTRIES, []);
+        AppStorage.set(AppStorage.KEYS.ENTRIES, []);
         
         const entry1 = {
           inputs: {},
@@ -57,16 +57,16 @@
           results: { total: 3200 }
         };
 
-        const saved1 = Storage.saveEntry(entry1);
-        const saved2 = Storage.saveEntry(entry2);
+        const saved1 = AppStorage.saveEntry(entry1);
+        const saved2 = AppStorage.saveEntry(entry2);
 
         expect(saved1.id).toBeTruthy();
         expect(saved2.results.total).toBe(3200);
 
-        const allEntries = Storage.get(Storage.KEYS.ENTRIES);
+        const allEntries = AppStorage.get(AppStorage.KEYS.ENTRIES);
         expect(allEntries.length).toBe(2);
 
-        const latest = Storage.getLatestEntry();
+        const latest = AppStorage.getLatestEntry();
         expect(latest.id).toBe(saved2.id);
         expect(latest.results.total).toBe(3200);
       });
@@ -84,10 +84,10 @@
           history: [yesterdayStr]
         };
 
-        Storage.set(Storage.KEYS.STREAKS, mockStreak);
+        AppStorage.set(AppStorage.KEYS.STREAKS, mockStreak);
 
         // Update streak
-        const updated = Storage.updateStreak();
+        const updated = AppStorage.updateStreak();
         const todayStr = new Date().toISOString().split('T')[0];
 
         expect(updated.current).toBe(3);
@@ -96,22 +96,22 @@
       });
 
       it('exports and imports configuration backups successfully', () => {
-        Storage.clearAll();
+        AppStorage.clearAll();
         
-        Storage.set(Storage.KEYS.USER_DATA, { name: 'Tester', country: 'UK' });
+        AppStorage.set(AppStorage.KEYS.USER_DATA, { name: 'Tester', country: 'UK' });
         
-        const exportedJsonStr = Storage.exportData();
+        const exportedJsonStr = AppStorage.exportData();
         expect(exportedJsonStr.includes('Tester')).toBe(true);
 
         // Wipe data
-        Storage.clearAll();
-        expect(Storage.get(Storage.KEYS.USER_DATA).name).toBe('');
+        AppStorage.clearAll();
+        expect(AppStorage.get(AppStorage.KEYS.USER_DATA).name).toBe('');
 
         // Restore
-        const importSuccess = Storage.importData(exportedJsonStr);
+        const importSuccess = AppStorage.importData(exportedJsonStr);
         expect(importSuccess).toBe(true);
 
-        const restored = Storage.get(Storage.KEYS.USER_DATA);
+        const restored = AppStorage.get(AppStorage.KEYS.USER_DATA);
         expect(restored.name).toBe('Tester');
       });
       
