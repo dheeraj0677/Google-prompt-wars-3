@@ -95,6 +95,7 @@ const TestRunner = (() => {
       .badge-status { font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 6px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
       .badge-pass { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
       .badge-fail { background: rgba(244, 63, 94, 0.15); color: #f43f5e; border: 1px solid rgba(244, 63, 94, 0.3); }
+      .test-fail-details { flex: 1; }
       .error-box { font-family: 'JetBrains Mono', monospace; background: #0b0f19; color: #fecdd3; padding: 0.75rem 1rem; border-radius: 6px; margin-top: 0.5rem; font-size: 0.825rem; border: 1px solid rgba(244, 63, 94, 0.25); white-space: pre-wrap; word-break: break-all; }
       .back-nav { margin-bottom: 1.5rem; display: inline-flex; align-items: center; color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
       .back-nav:hover { text-decoration: underline; }
@@ -109,7 +110,10 @@ const TestRunner = (() => {
     container.appendChild(backLink);
 
     const title = document.createElement('h1');
-    title.innerHTML = `🔬 EcoTrack Unit Tests: <span>${document.title || 'Testing Suite'}</span>`;
+    title.appendChild(document.createTextNode('🔬 EcoTrack Unit Tests: '));
+    const titleText = document.createElement('span');
+    titleText.textContent = document.title || 'Testing Suite';
+    title.appendChild(titleText);
     container.appendChild(title);
 
     const summaryEl = document.createElement('div');
@@ -135,20 +139,32 @@ const TestRunner = (() => {
         try {
           await test.fn();
           passCount++;
-          testEl.innerHTML = `
-            <span class="badge-status badge-pass">Pass</span>
-            <span class="test-text-pass">${test.name}</span>
-          `;
+          const badge = document.createElement('span');
+          badge.className = 'badge-status badge-pass';
+          badge.textContent = 'Pass';
+          const text = document.createElement('span');
+          text.className = 'test-text-pass';
+          text.textContent = test.name;
+          testEl.appendChild(badge);
+          testEl.appendChild(text);
         } catch (error) {
           failCount++;
           suiteFailed = true;
-          testEl.innerHTML = `
-            <span class="badge-status badge-fail">Fail</span>
-            <div style="flex: 1;">
-              <span class="test-text-fail">${test.name}</span>
-              <div class="error-box">${error.stack || error.message || error}</div>
-            </div>
-          `;
+          const badge = document.createElement('span');
+          badge.className = 'badge-status badge-fail';
+          badge.textContent = 'Fail';
+          const details = document.createElement('div');
+          details.className = 'test-fail-details';
+          const text = document.createElement('span');
+          text.className = 'test-text-fail';
+          text.textContent = test.name;
+          const errorBox = document.createElement('div');
+          errorBox.className = 'error-box';
+          errorBox.textContent = error.stack || error.message || String(error);
+          details.appendChild(text);
+          details.appendChild(errorBox);
+          testEl.appendChild(badge);
+          testEl.appendChild(details);
         }
         suiteEl.appendChild(testEl);
       }
@@ -157,11 +173,17 @@ const TestRunner = (() => {
       container.appendChild(suiteEl);
     }
 
-    summaryEl.innerHTML = `
-      <span>Total Run: ${testCount}</span>
-      <span class="pass-count">Passed: ${passCount}</span>
-      <span class="fail-count">Failed: ${failCount}</span>
-    `;
+    const totalEl = document.createElement('span');
+    totalEl.textContent = `Total Run: ${testCount}`;
+    const passedEl = document.createElement('span');
+    passedEl.className = 'pass-count';
+    passedEl.textContent = `Passed: ${passCount}`;
+    const failedEl = document.createElement('span');
+    failedEl.className = 'fail-count';
+    failedEl.textContent = `Failed: ${failCount}`;
+    summaryEl.appendChild(totalEl);
+    summaryEl.appendChild(passedEl);
+    summaryEl.appendChild(failedEl);
   }
 
   return {

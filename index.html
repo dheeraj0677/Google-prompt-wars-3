@@ -3,15 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'self';">
   <meta name="description" content="Track, understand, and reduce your carbon footprint with EcoTrack - personalized sustainability insights and gamified achievements.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
   <title>EcoTrack — Personal Carbon Footprint Tracker</title>
-  
-  <!-- Preconnect for Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
-  
   <!-- CSS Stylesheets -->
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
@@ -22,9 +19,6 @@
   <link rel="stylesheet" href="css/insights.css">
   <link rel="stylesheet" href="css/achievements.css">
   <link rel="stylesheet" href="css/animations.css">
-  
-  <!-- Chart.js via CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
   <!-- Skip link for accessibility -->
@@ -68,12 +62,12 @@
         </nav>
         
         <div class="nav-actions">
-          <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">
+          <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">
             <span class="icon-sun" aria-hidden="true">☀️</span>
             <span class="icon-moon" aria-hidden="true">🌙</span>
           </button>
           
-          <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+          <button type="button" id="mobile-menu-toggle" class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
             <span>☰</span>
           </button>
         </div>
@@ -84,7 +78,7 @@
     <main id="main-content" class="app-main">
       
       <!-- 1. DASHBOARD SECTION -->
-      <section id="dashboard-section" class="section active" aria-labelledby="dashboard-title">
+      <section id="dashboard-section" class="section active" aria-labelledby="dashboard-title" aria-hidden="false">
         <div class="section-header">
           <h2 id="dashboard-title" class="section-title">Overview Dashboard</h2>
           <p class="section-subtitle">Monitor your carbon metrics, view historical trends, and see environmental equivalents in perspective.</p>
@@ -96,7 +90,7 @@
       </section>
       
       <!-- 2. CALCULATOR SECTION -->
-      <section id="calculator-section" class="section" aria-labelledby="calculator-title">
+      <section id="calculator-section" class="section" aria-labelledby="calculator-title" aria-hidden="true">
         <div class="section-header">
           <h2 id="calculator-title" class="section-title">Carbon Footprint Calculator</h2>
           <p class="section-subtitle">Tell us about your daily transit, utility usage, dietary options, and shopping style to measure your impact.</p>
@@ -232,7 +226,7 @@
               
               <div class="calc-nav">
                 <span class="calc-nav-info">Step 1 of 4</span>
-                <button type="button" class="btn btn-primary" id="calc-btn-next">Next Step ➡️</button>
+                <button type="button" class="btn btn-primary calc-btn-next" id="calc-btn-next-1">Next Step ➡️</button>
               </div>
             </div>
             
@@ -318,9 +312,9 @@
               </div>
               
               <div class="calc-nav">
-                <button type="button" class="btn btn-secondary" id="calc-btn-prev">⬅️ Back</button>
+                <button type="button" class="btn btn-secondary calc-btn-prev" id="calc-btn-prev-2">⬅️ Back</button>
                 <span class="calc-nav-info">Step 2 of 4</span>
-                <button type="button" class="btn btn-primary" id="calc-btn-next">Next Step ➡️</button>
+                <button type="button" class="btn btn-primary calc-btn-next" id="calc-btn-next-2">Next Step ➡️</button>
               </div>
             </div>
             
@@ -419,9 +413,9 @@
               </div>
               
               <div class="calc-nav">
-                <button type="button" class="btn btn-secondary" id="calc-btn-prev">⬅️ Back</button>
+                <button type="button" class="btn btn-secondary calc-btn-prev" id="calc-btn-prev-3">⬅️ Back</button>
                 <span class="calc-nav-info">Step 3 of 4</span>
-                <button type="button" class="btn btn-primary" id="calc-btn-next">Next Step ➡️</button>
+                <button type="button" class="btn btn-primary calc-btn-next" id="calc-btn-next-3">Next Step ➡️</button>
               </div>
             </div>
             
@@ -524,7 +518,7 @@
               </div>
               
               <div class="calc-nav">
-                <button type="button" class="btn btn-secondary" id="calc-btn-prev">⬅️ Back</button>
+                <button type="button" class="btn btn-secondary calc-btn-prev" id="calc-btn-prev-4">⬅️ Back</button>
                 <span class="calc-nav-info">Step 4 of 4</span>
                 <button type="button" class="btn btn-primary animate-glow" id="calc-btn-submit">🎉 Calculate Footprint</button>
               </div>
@@ -541,7 +535,7 @@
                 <div class="results-label" id="results-context-text">Calculating your carbon profile...</div>
               </div>
               
-              <div class="grid grid-4" style="margin-bottom: var(--space-8);">
+              <div class="grid grid-4 mb-8">
                 <div class="stat-card">
                   <div class="stat-icon transport" aria-hidden="true">🚗</div>
                   <div class="stat-value" id="res-val-transport">0 kg</div>
@@ -564,7 +558,7 @@
                 </div>
               </div>
               
-              <div class="flex flex-wrap gap-4 justify-center" style="margin-top: var(--space-8);">
+              <div class="flex flex-wrap gap-4 justify-center mt-8">
                 <button type="button" class="btn btn-secondary" id="calc-btn-restart">🔂 Recalculate</button>
                 <a href="#dashboard" class="btn btn-primary">📊 View Dashboard & Charts</a>
               </div>
@@ -574,7 +568,7 @@
       </section>
       
       <!-- 3. INSIGHTS SECTION -->
-      <section id="insights-section" class="section" aria-labelledby="insights-title">
+      <section id="insights-section" class="section" aria-labelledby="insights-title" aria-hidden="true">
         <div class="section-header">
           <h2 id="insights-title" class="section-title">Personal Reduction Insights</h2>
           <p class="section-subtitle">Tailored tips sorted by impact and effort, complete with "what-if" models to guide your lifestyle changes.</p>
@@ -586,7 +580,7 @@
       </section>
       
       <!-- 4. ACHIEVEMENTS SECTION -->
-      <section id="achievements-section" class="section" aria-labelledby="achievements-title">
+      <section id="achievements-section" class="section" aria-labelledby="achievements-title" aria-hidden="true">
         <div class="section-header">
           <h2 id="achievements-title" class="section-title">Progress & Gamification</h2>
           <p class="section-subtitle">Earn levels, track activity streaks, unlock sustainability badges, and challenge yourself.</p>
@@ -601,21 +595,21 @@
     
     <!-- Footer containing Profile management actions -->
     <footer class="app-footer">
-      <div class="nav-container flex flex-wrap items-center justify-between gap-4" style="border: none; padding: 0;">
+      <div class="nav-container flex flex-wrap items-center justify-between gap-4 footer-nav-container">
         <div>
           EcoTrack — Helping you reduce your carbon footprint, step-by-step.
         </div>
         <div class="flex gap-4 items-center flex-wrap">
           <div class="flex items-center gap-2">
-            <label for="footer-country-select" class="form-label" style="margin-bottom: 0; font-size: var(--fs-xs); color: var(--text-secondary);">Country:</label>
-            <select id="footer-country-select" class="form-select" style="padding: var(--space-1) var(--space-6) var(--space-1) var(--space-2); font-size: var(--fs-xs); width: auto; height: auto; display: inline-block;">
+            <label for="footer-country-select" class="form-label footer-country-label">Country:</label>
+            <select id="footer-country-select" class="form-select footer-country-select">
               <!-- Loaded dynamically by App.js -->
             </select>
           </div>
           
-          <button id="btn-export-data" class="btn btn-ghost btn-sm" style="padding: var(--space-2) var(--space-3);" aria-label="Export profile data as JSON">💾 Export Data</button>
+          <button type="button" id="btn-export-data" class="btn btn-ghost btn-sm btn-footer" aria-label="Export profile data as JSON">💾 Export Data</button>
           
-          <label class="btn btn-ghost btn-sm" style="cursor: pointer; padding: var(--space-2) var(--space-3);" aria-label="Import profile data from JSON">
+          <label for="import-file-input" class="btn btn-ghost btn-sm btn-footer" aria-label="Import profile data from JSON">
             🔄 Import Data
             <input type="file" id="import-file-input" accept=".json" style="display: none;">
           </label>
@@ -628,8 +622,8 @@
   <div id="onboarding-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="onboard-title" aria-hidden="true">
     <div class="modal-card">
       <div class="calc-step-icon" aria-hidden="true">🌱</div>
-      <h2 id="onboard-title" class="section-title" style="margin-bottom: var(--space-3);">Welcome to EcoTrack</h2>
-      <p style="color: var(--text-secondary); margin-bottom: var(--space-6); font-size: var(--fs-sm);">
+      <h2 id="onboard-title" class="section-title mb-3">Welcome to EcoTrack</h2>
+      <p class="onboard-subtitle">
         Let's start your journey to a lower carbon footprint. Introduce yourself and pick your baseline country average.
       </p>
       
@@ -639,14 +633,14 @@
           <input type="text" id="onboard-name" class="form-input" placeholder="Enter your name" required autocomplete="name">
         </div>
         
-        <div class="form-group" style="margin-bottom: var(--space-8);">
+        <div class="form-group mb-8">
           <label for="onboard-country" class="form-label">Select your country (for average footprint comparison)</label>
           <select id="onboard-country" class="form-select" required>
             <!-- Loaded dynamically by App.js from Calculator.AVERAGES -->
           </select>
         </div>
         
-        <button type="submit" class="btn btn-primary" style="width: 100%;">Get Started 🚀</button>
+        <button type="submit" class="btn btn-primary w-100">Get Started 🚀</button>
       </form>
     </div>
   </div>

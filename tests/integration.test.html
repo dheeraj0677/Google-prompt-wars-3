@@ -67,7 +67,7 @@
         const win = iframe.contentWindow;
         
         // Step 1: Transport
-        const nextBtn1 = win.document.getElementById('calc-btn-next');
+        const nextBtn1 = win.document.querySelector('#calc-step-1 .calc-btn-next');
         expect(nextBtn1).toBeTruthy();
         
         // Move to Step 2
@@ -75,12 +75,12 @@
         await sleep(300);
         
         // Step 2: Energy
-        const nextBtn2 = win.document.querySelector('#calc-step-2 #calc-btn-next');
+        const nextBtn2 = win.document.querySelector('#calc-step-2 .calc-btn-next');
         nextBtn2.click();
         await sleep(300);
         
         // Step 3: Diet
-        const nextBtn3 = win.document.querySelector('#calc-step-3 #calc-btn-next');
+        const nextBtn3 = win.document.querySelector('#calc-step-3 .calc-btn-next');
         nextBtn3.click();
         await sleep(300);
         
