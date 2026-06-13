@@ -4,11 +4,10 @@
   "description": "Carbon Footprint Tracker",
   "main": "index.html",
   "scripts": {
-    "start": "serve -s .",
-    "build": "echo \"No build required\""
+    "start": "node -e \"console.log('Open index.html in a browser to run EcoTrack locally.')\"",
+    "build": "echo \"No build required\"",
+    "test": "node tests/static-audit.js"
   },
-  "dependencies": {
-    "serve": "^14.2.0"
-  },
+  "dependencies": {},
   "license": "MIT"
 }

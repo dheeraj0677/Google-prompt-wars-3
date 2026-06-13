@@ -54,21 +54,22 @@ const Storage = (() => {
    * @param {string} key - Storage key
    * @returns {*} Parsed value or default
    */
+  function getDefault(key) {
+    return DEFAULTS[key] !== undefined
+      ? JSON.parse(JSON.stringify(DEFAULTS[key]))
+      : null;
+  }
+
   function get(key) {
     try {
       const raw = localStorage.getItem(key);
       if (raw === null) {
-        return DEFAULTS[key] !== undefined
-          ? JSON.parse(JSON.stringify(DEFAULTS[key]))
-          : null;
+        return getDefault(key);
       }
       const parsed = JSON.parse(raw);
       return sanitizeData(parsed);
     } catch (error) {
-      console.warn(`[Storage] Failed to read key "${key}":`, error.message);
-      return DEFAULTS[key] !== undefined
-        ? JSON.parse(JSON.stringify(DEFAULTS[key]))
-        : null;
+      return getDefault(key);
     }
   }
 
@@ -85,17 +86,17 @@ const Storage = (() => {
       return true;
     } catch (error) {
       if (error.name === 'QuotaExceededError') {
-        console.error('[Storage] Quota exceeded. Attempting cleanup...');
+        // Quota exceeded, attempt cleanup
         cleanupOldEntries();
         try {
           localStorage.setItem(key, JSON.stringify(value));
           return true;
         } catch {
-          console.error('[Storage] Still exceeded after cleanup.');
+          // Still exceeded after cleanup
           return false;
         }
       }
-      console.error(`[Storage] Failed to write key "${key}":`, error.message);
+      // Silently handle write errors
       return false;
     }
   }
@@ -108,7 +109,7 @@ const Storage = (() => {
     try {
       localStorage.removeItem(key);
     } catch (error) {
-      console.warn(`[Storage] Failed to remove key "${key}":`, error.message);
+      // Silently handle remove errors
     }
   }
 
@@ -302,7 +303,7 @@ const Storage = (() => {
 
       return true;
     } catch (error) {
-      console.error('[Storage] Import failed:', error.message);
+      // Silently handle import errors
       return false;
     }
   }
@@ -377,6 +378,5 @@ const Storage = (() => {
 
   return instance;
 })();
-
 
 
