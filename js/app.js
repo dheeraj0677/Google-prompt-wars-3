@@ -154,6 +154,7 @@ const App = (() => {
     document.querySelectorAll('.section').forEach((section) => {
       const isMatch = section.id === `${hash}-section`;
       section.classList.toggle('active', isMatch);
+      section.setAttribute('aria-hidden', isMatch ? 'false' : 'true');
     });
 
     // Close mobile menu if open
@@ -294,9 +295,9 @@ const App = (() => {
 
     // Calculator step buttons
     document.addEventListener('click', (e) => {
-      if (e.target.closest('#calc-btn-next')) {
+      if (e.target.closest('.calc-btn-next')) {
         nextCalculatorStep();
-      } else if (e.target.closest('#calc-btn-prev')) {
+      } else if (e.target.closest('.calc-btn-prev')) {
         prevCalculatorStep();
       } else if (e.target.closest('#calc-btn-submit')) {
         submitCalculatorForm();
@@ -380,6 +381,12 @@ const App = (() => {
       el.classList.toggle('active', stepNum === step);
       el.classList.toggle('completed', stepNum < step || step === 5);
     });
+
+    const stepIndicator = document.querySelector('.step-indicator');
+    if (stepIndicator) {
+      stepIndicator.setAttribute('aria-valuenow', String(Math.min(step, totalSteps)));
+      stepIndicator.setAttribute('aria-valuetext', step === 5 ? 'Results' : `Step ${step} of ${totalSteps}`);
+    }
 
     // Populate inputs if going back to edit or initializing form
     if (step <= 4) {

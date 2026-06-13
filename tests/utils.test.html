@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EcoTrack — Utils Unit Tests</title>
+</head>
+<body>
+  <div id="test-results">Testing...</div>
+
+  <!-- Include App source files -->
+  <script src="../js/utils.js"></script>
+  
+  <!-- Include Test Runner -->
+  <script src="test-runner.js"></script>
+
+  <script>
+    describe('Utils Helper Functions', () => {
+      
+      it('formats numbers correctly', () => {
+        expect(Utils.formatNumber(1234)).toBe('1,234');
+        expect(Utils.formatNumber(1234.56, 1)).toBe('1,234.6');
+        expect(Utils.formatNumber('invalid')).toBe('0');
+      });
+
+      it('formats CO2 units correctly', () => {
+        expect(Utils.formatCO2(500)).toBe('500 kg');
+        expect(Utils.formatCO2(1200)).toBe('1.2 tonnes');
+        expect(Utils.formatCO2('invalid')).toBe('0 kg');
+      });
+
+      it('sanitizes HTML to prevent XSS', () => {
+        const malicious = '<script>alert("xss")<\/script>';
+        const safe = Utils.sanitizeHTML(malicious);
+        expect(safe.includes('<script>')).toBeFalsy();
+      });
+
+      it('clamps values correctly', () => {
+        expect(Utils.clamp(5, 1, 10)).toBe(5);
+        expect(Utils.clamp(-5, 1, 10)).toBe(1);
+        expect(Utils.clamp(15, 1, 10)).toBe(10);
+      });
+
+      it('calculates percentages safely', () => {
+        expect(Utils.percentage(50, 100)).toBe(50);
+        expect(Utils.percentage(150, 100)).toBe(100); // clamped
+        expect(Utils.percentage(-50, 100)).toBe(0); // clamped
+        expect(Utils.percentage(50, 0)).toBe(0); // division by zero handled
+      });
+
+      it('converts to positive numbers', () => {
+        expect(Utils.toPositiveNumber(42)).toBe(42);
+        expect(Utils.toPositiveNumber('42')).toBe(42);
+        expect(Utils.toPositiveNumber(-10)).toBe(0);
+        expect(Utils.toPositiveNumber('invalid')).toBe(0);
+      });
+
+      it('deep clones objects safely', () => {
+        const obj = { a: 1, b: { c: 2 } };
+        const clone = Utils.deepClone(obj);
+        expect(clone).toEqual(obj);
+        
+        // Ensure it's a separate instance
+        clone.b.c = 3;
+        expect(obj.b.c).toBe(2);
+      });
+
+    });
+
+    // Run tests
+    runTests();
+  </script>
+</body>
+</html>

@@ -15,9 +15,13 @@ const Utils = (() => {
    */
   function sanitizeHTML(str) {
     if (typeof str !== 'string') return '';
-    const div = document.createElement('div');
-    div.textContent = str;
-    return div.innerHTML;
+    return str.replace(/[&<>"']/g, (char) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;',
+    }[char]));
   }
 
   /**
@@ -326,4 +330,3 @@ const Utils = (() => {
 
   return instance;
 })();
-
