@@ -68,7 +68,7 @@ const Storage = (() => {
       }
       const parsed = JSON.parse(raw);
       return sanitizeData(parsed);
-    } catch (error) {
+    } catch {
       return getDefault(key);
     }
   }
@@ -108,7 +108,7 @@ const Storage = (() => {
   function remove(key) {
     try {
       localStorage.removeItem(key);
-    } catch (error) {
+    } catch {
       // Silently handle remove errors
     }
   }
@@ -302,7 +302,7 @@ const Storage = (() => {
       }
 
       return true;
-    } catch (error) {
+    } catch {
       // Silently handle import errors
       return false;
     }
@@ -365,18 +365,7 @@ const Storage = (() => {
 
   if (typeof window !== 'undefined') {
     window.AppStorage = instance;
-    try {
-      Object.defineProperty(window, 'Storage', {
-        value: instance,
-        configurable: true,
-        writable: true
-      });
-    } catch (e) {
-      window.Storage = instance;
-    }
   }
 
   return instance;
 })();
-
-

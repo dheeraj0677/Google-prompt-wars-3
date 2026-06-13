@@ -292,7 +292,7 @@ const Insights = (() => {
    * @returns {string[]}
    */
   function getCompletedTipIds() {
-    const data = Storage.get(Storage.KEYS.ACHIEVEMENTS);
+    const data = AppStorage.get(AppStorage.KEYS.ACHIEVEMENTS);
     return data.completedTips || [];
   }
 
@@ -301,11 +301,11 @@ const Insights = (() => {
    * @param {string} tipId - Tip ID to mark complete
    */
   function completeTip(tipId) {
-    const data = Storage.get(Storage.KEYS.ACHIEVEMENTS);
+    const data = AppStorage.get(AppStorage.KEYS.ACHIEVEMENTS);
     if (!data.completedTips) data.completedTips = [];
     if (!data.completedTips.includes(tipId)) {
       data.completedTips.push(tipId);
-      Storage.set(Storage.KEYS.ACHIEVEMENTS, data);
+      AppStorage.set(AppStorage.KEYS.ACHIEVEMENTS, data);
     }
   }
 
@@ -314,10 +314,10 @@ const Insights = (() => {
    * @param {string} tipId - Tip ID to unmark
    */
   function uncompleteTip(tipId) {
-    const data = Storage.get(Storage.KEYS.ACHIEVEMENTS);
+    const data = AppStorage.get(AppStorage.KEYS.ACHIEVEMENTS);
     if (data.completedTips) {
       data.completedTips = data.completedTips.filter((id) => id !== tipId);
-      Storage.set(Storage.KEYS.ACHIEVEMENTS, data);
+      AppStorage.set(AppStorage.KEYS.ACHIEVEMENTS, data);
     }
   }
 
@@ -446,7 +446,7 @@ const Insights = (() => {
     if (!container) return;
     container.textContent = '';
 
-    const entry = Storage.getLatestEntry();
+    const entry = AppStorage.getLatestEntry();
     if (!entry) {
       renderEmptyInsights(container);
       return;

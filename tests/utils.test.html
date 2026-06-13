@@ -64,6 +64,25 @@
         expect(obj.b.c).toBe(2);
       });
 
+      it('formats dates correctly', () => {
+        const d = new Date('2026-01-01T12:00:00Z');
+        expect(Utils.formatDate(d, 'long')).toContain('2026');
+        expect(Utils.formatDate('invalid')).toBe('');
+      });
+
+      it('generates unique IDs', () => {
+        const id1 = Utils.generateId('test');
+        const id2 = Utils.generateId('test');
+        expect(id1 !== id2).toBeTruthy();
+        expect(id1.startsWith('test-')).toBeTruthy();
+      });
+
+      it('gets current month key', () => {
+        const key = Utils.getCurrentMonthKey();
+        expect(key.length).toBe(7); // YYYY-MM
+        expect(key.includes('-')).toBeTruthy();
+      });
+
     });
 
     // Run tests

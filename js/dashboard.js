@@ -13,7 +13,7 @@ const Dashboard = (() => {
    * Reads latest entry from storage and populates all widgets.
    */
   function render() {
-    const entry = Storage.getLatestEntry();
+    const entry = AppStorage.getLatestEntry();
 
     if (!entry) {
       renderEmptyState();
@@ -60,7 +60,7 @@ const Dashboard = (() => {
 
     container.textContent = '';
 
-    const userData = Storage.get(Storage.KEYS.USER_DATA);
+    const userData = AppStorage.get(AppStorage.KEYS.USER_DATA);
     const comparison = Calculator.compareToAverages(results.total, userData.country);
     const vsGlobalText = comparison.vsGlobal > 0
       ? `${comparison.vsGlobal}% above global average`
@@ -156,7 +156,7 @@ const Dashboard = (() => {
    * (Integrated into hero card mini stats)
    * @param {Object} breakdown - Category breakdown
    */
-  function renderCategoryCards(breakdown) {
+  function renderCategoryCards() {
     // Category cards are rendered as mini stats inside hero card
   }
 
@@ -171,10 +171,10 @@ const Dashboard = (() => {
       Charts.renderBreakdownChart('breakdown-chart', results.breakdown);
 
       // Monthly trend
-      const trend = Storage.getMonthlyTrend(6);
+      const trend = AppStorage.getMonthlyTrend(6);
       Charts.renderTrendChart('trend-chart', trend);
 
-      const userData = Storage.get(Storage.KEYS.USER_DATA);
+      const userData = AppStorage.get(AppStorage.KEYS.USER_DATA);
       const comparison = Calculator.compareToAverages(results.total, userData.country);
       Charts.renderComparisonChart('comparison-chart', comparison);
     });

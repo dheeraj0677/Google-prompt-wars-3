@@ -15,7 +15,7 @@ const App = (() => {
    * Initializes the application.
    */
   function init() {
-    Storage.init();
+    AppStorage.init();
     initTheme();
     setupRouting();
     setupEventListeners();
@@ -23,12 +23,12 @@ const App = (() => {
     populateCountryDropdowns();
 
     // Check onboarding
-    const isOnboarded = Storage.get(Storage.KEYS.ONBOARDED);
+    const isOnboarded = AppStorage.get(AppStorage.KEYS.ONBOARDED);
     if (!isOnboarded) {
       showOnboardingModal();
     } else {
       // Update streak on visit
-      Storage.updateStreak();
+      AppStorage.updateStreak();
       Achievements.checkForNewAchievements();
       
       // Load initial route
@@ -40,7 +40,7 @@ const App = (() => {
    * Initializes the UI theme (dark/light) based on storage or system preference.
    */
   function initTheme() {
-    let theme = Storage.get(Storage.KEYS.THEME);
+    let theme = AppStorage.get(AppStorage.KEYS.THEME);
     if (!theme) {
       theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
@@ -53,7 +53,7 @@ const App = (() => {
    */
   function setTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
-    Storage.set(Storage.KEYS.THEME, theme);
+    AppStorage.set(AppStorage.KEYS.THEME, theme);
     
     // Update theme toggle icons (handled by CSS, but accessibility state updated here)
     const toggleBtn = document.getElementById('theme-toggle');
@@ -128,7 +128,7 @@ const App = (() => {
     const hash = window.location.hash.slice(1) || 'dashboard';
     
     // Ensure user is onboarded, otherwise block other routes
-    const isOnboarded = Storage.get(Storage.KEYS.ONBOARDED);
+    const isOnboarded = AppStorage.get(AppStorage.KEYS.ONBOARDED);
     if (!isOnboarded) {
       window.location.hash = '#dashboard';
       showOnboardingModal();
@@ -235,19 +235,19 @@ const App = (() => {
         }
 
         // Save data
-        Storage.set(Storage.KEYS.USER_DATA, {
+        AppStorage.set(AppStorage.KEYS.USER_DATA, {
           name,
           country,
           createdAt: new Date().toISOString()
         });
-        Storage.set(Storage.KEYS.ONBOARDED, true);
+        AppStorage.set(AppStorage.KEYS.ONBOARDED, true);
         
         // Sync footer country select dropdown
         const footerSelect = document.getElementById('footer-country-select');
         if (footerSelect) footerSelect.value = country;
         
         hideOnboardingModal();
-        Storage.updateStreak();
+        AppStorage.updateStreak();
         Achievements.checkForNewAchievements();
         
         Utils.showToast('Welcome!', `Hi ${name}! Let's start tracking your footprint.`, '🌱');
@@ -324,8 +324,8 @@ const App = (() => {
     if (footerCountrySelect) {
       footerCountrySelect.addEventListener('change', (e) => {
         const newCountry = e.target.value;
-        const userData = Storage.get(Storage.KEYS.USER_DATA);
-        Storage.set(Storage.KEYS.USER_DATA, {
+        const userData = AppStorage.get(AppStorage.KEYS.USER_DATA);
+        AppStorage.set(AppStorage.KEYS.USER_DATA, {
           ...userData,
           country: newCountry
         });
@@ -346,7 +346,7 @@ const App = (() => {
    * Renders the calculator form flow state.
    */
   function renderCalculatorFlow() {
-    const latestEntry = Storage.getLatestEntry();
+    const latestEntry = AppStorage.getLatestEntry();
     
     // If they have completed at least one calculation and are just opening the section,
     // show the results/summary step directly. Otherwise, show step 1.
@@ -390,7 +390,7 @@ const App = (() => {
 
     // Populate inputs if going back to edit or initializing form
     if (step <= 4) {
-      const entry = Storage.getLatestEntry();
+      const entry = AppStorage.getLatestEntry();
       const currentValues = entry ? entry.results.inputs : Calculator.DEFAULT_INPUTS;
       populateCalculatorInputs(currentValues);
     }
@@ -562,8 +562,8 @@ const App = (() => {
     const results = Calculator.calculateFootprint(inputs);
 
     // Save calculation
-    Storage.saveEntry({ inputs, results });
-    Storage.updateStreak();
+    AppStorage.saveEntry({ inputs, results });
+    AppStorage.updateStreak();
 
     // Show celebration confetti
     Utils.showConfetti(45);
@@ -580,7 +580,7 @@ const App = (() => {
    * Renders the Results Screen (Step 5) with values, comparisons and action triggers.
    */
   function renderCalculatorResults() {
-    const entry = Storage.getLatestEntry();
+    const entry = AppStorage.getLatestEntry();
     if (!entry) return;
 
     const { results } = entry;
@@ -607,7 +607,7 @@ const App = (() => {
     // Context explanation text
     const contextEl = document.getElementById('results-context-text');
     if (contextEl) {
-      const userData = Storage.get(Storage.KEYS.USER_DATA);
+      const userData = AppStorage.get(AppStorage.KEYS.USER_DATA);
       const comparison = Calculator.compareToAverages(results.total, userData.country);
       
       // Clear content safely
@@ -630,7 +630,7 @@ const App = (() => {
    */
   function exportUserData() {
     try {
-      const rawData = Storage.exportData();
+      const rawData = AppStorage.exportData();
       const blob = new Blob([rawData], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       
@@ -645,9 +645,9 @@ const App = (() => {
       URL.revokeObjectURL(url);
 
       // Save unlock export achievement state
-      const ach = Storage.get(Storage.KEYS.ACHIEVEMENTS);
+      const ach = AppStorage.get(AppStorage.KEYS.ACHIEVEMENTS);
       ach.hasExported = true;
-      Storage.set(Storage.KEYS.ACHIEVEMENTS, ach);
+      AppStorage.set(AppStorage.KEYS.ACHIEVEMENTS, ach);
       Achievements.checkForNewAchievements();
 
       Utils.showToast('Data Exported', 'Your carbon profile has been downloaded.', '💾');
@@ -667,12 +667,12 @@ const App = (() => {
     const reader = new FileReader();
     reader.onload = function(event) {
       const contents = event.target.result;
-      const success = Storage.importData(contents);
+      const success = AppStorage.importData(contents);
       
       if (success) {
         Utils.showToast('Import Successful', 'Your profile has been restored.', '🔄');
         populateCountryDropdowns();
-        Storage.updateStreak();
+        AppStorage.updateStreak();
         Achievements.checkForNewAchievements();
         renderActiveSection();
       } else {
@@ -691,7 +691,7 @@ const App = (() => {
   function populateCountryDropdowns() {
     const onboardSelect = document.getElementById('onboard-country');
     const footerSelect = document.getElementById('footer-country-select');
-    const userData = Storage.get(Storage.KEYS.USER_DATA);
+    const userData = AppStorage.get(AppStorage.KEYS.USER_DATA);
     const userCountry = userData ? userData.country || 'US' : 'US';
 
     const dropdowns = [onboardSelect, footerSelect].filter(Boolean);

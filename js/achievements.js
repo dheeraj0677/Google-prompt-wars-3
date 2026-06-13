@@ -30,7 +30,7 @@ const Achievements = (() => {
       description: 'Complete your first carbon footprint calculation',
       icon: '🎯',
       condition: () => {
-        const entries = Storage.get(Storage.KEYS.ENTRIES);
+        const entries = AppStorage.get(AppStorage.KEYS.ENTRIES);
         return entries.length >= 1;
       },
     },
@@ -40,7 +40,7 @@ const Achievements = (() => {
       description: 'Calculate your footprint 3 times',
       icon: '📊',
       condition: () => {
-        const entries = Storage.get(Storage.KEYS.ENTRIES);
+        const entries = AppStorage.get(AppStorage.KEYS.ENTRIES);
         return entries.length >= 3;
       },
     },
@@ -50,7 +50,7 @@ const Achievements = (() => {
       description: 'Achieve a footprint below the global average (4.7 tonnes)',
       icon: '🌍',
       condition: () => {
-        const entry = Storage.getLatestEntry();
+        const entry = AppStorage.getLatestEntry();
         return entry && entry.results.total < 4700;
       },
     },
@@ -60,7 +60,7 @@ const Achievements = (() => {
       description: 'Achieve a footprint below 3 tonnes CO₂e/year',
       icon: '⚔️',
       condition: () => {
-        const entry = Storage.getLatestEntry();
+        const entry = AppStorage.getLatestEntry();
         return entry && entry.results.total < 3000;
       },
     },
@@ -70,7 +70,7 @@ const Achievements = (() => {
       description: 'Maintain a 3-day activity streak',
       icon: '🔥',
       condition: () => {
-        const streaks = Storage.get(Storage.KEYS.STREAKS);
+        const streaks = AppStorage.get(AppStorage.KEYS.STREAKS);
         return streaks.longest >= 3;
       },
     },
@@ -80,7 +80,7 @@ const Achievements = (() => {
       description: 'Maintain a 7-day activity streak',
       icon: '🗓️',
       condition: () => {
-        const streaks = Storage.get(Storage.KEYS.STREAKS);
+        const streaks = AppStorage.get(AppStorage.KEYS.STREAKS);
         return streaks.longest >= 7;
       },
     },
@@ -90,7 +90,7 @@ const Achievements = (() => {
       description: 'Maintain a 30-day activity streak',
       icon: '🏆',
       condition: () => {
-        const streaks = Storage.get(Storage.KEYS.STREAKS);
+        const streaks = AppStorage.get(AppStorage.KEYS.STREAKS);
         return streaks.longest >= 30;
       },
     },
@@ -100,7 +100,7 @@ const Achievements = (() => {
       description: 'Complete 5 recommended actions',
       icon: '✅',
       condition: () => {
-        const data = Storage.get(Storage.KEYS.ACHIEVEMENTS);
+        const data = AppStorage.get(AppStorage.KEYS.ACHIEVEMENTS);
         return (data.completedTips || []).length >= 5;
       },
     },
@@ -110,7 +110,7 @@ const Achievements = (() => {
       description: 'Complete 10 recommended actions',
       icon: '🏅',
       condition: () => {
-        const data = Storage.get(Storage.KEYS.ACHIEVEMENTS);
+        const data = AppStorage.get(AppStorage.KEYS.ACHIEVEMENTS);
         return (data.completedTips || []).length >= 10;
       },
     },
@@ -120,7 +120,7 @@ const Achievements = (() => {
       description: 'Enable dark mode to reduce screen energy',
       icon: '🌙',
       condition: () => {
-        return Storage.get(Storage.KEYS.THEME) === 'dark';
+        return AppStorage.get(AppStorage.KEYS.THEME) === 'dark';
       },
     },
     {
@@ -129,7 +129,7 @@ const Achievements = (() => {
       description: 'Export your data for safekeeping',
       icon: '💾',
       condition: () => {
-        const data = Storage.get(Storage.KEYS.ACHIEVEMENTS);
+        const data = AppStorage.get(AppStorage.KEYS.ACHIEVEMENTS);
         return data.hasExported === true;
       },
     },
@@ -139,7 +139,7 @@ const Achievements = (() => {
       description: 'Achieve transport emissions under 500 kg CO₂e/year',
       icon: '🚴',
       condition: () => {
-        const entry = Storage.getLatestEntry();
+        const entry = AppStorage.getLatestEntry();
         return entry && entry.results.breakdown.transport.total < 500;
       },
     },
@@ -149,7 +149,7 @@ const Achievements = (() => {
       description: 'Achieve energy emissions under 1,000 kg CO₂e/year',
       icon: '💡',
       condition: () => {
-        const entry = Storage.getLatestEntry();
+        const entry = AppStorage.getLatestEntry();
         return entry && entry.results.breakdown.energy.total < 1000;
       },
     },
@@ -159,7 +159,7 @@ const Achievements = (() => {
       description: 'Switch to a vegetarian or vegan diet',
       icon: '🥬',
       condition: () => {
-        const entry = Storage.getLatestEntry();
+        const entry = AppStorage.getLatestEntry();
         return entry && (entry.results.inputs.dietType === 'vegetarian' || entry.results.inputs.dietType === 'vegan');
       },
     },
@@ -169,7 +169,7 @@ const Achievements = (() => {
       description: 'Achieve maximum recycling level',
       icon: '♻️',
       condition: () => {
-        const entry = Storage.getLatestEntry();
+        const entry = AppStorage.getLatestEntry();
         return entry && entry.results.inputs.recyclingHabit === 'all';
       },
     },
@@ -240,7 +240,7 @@ const Achievements = (() => {
     let score = 0;
 
     // Footprint component (0-60 points)
-    const entry = Storage.getLatestEntry();
+    const entry = AppStorage.getLatestEntry();
     if (entry) {
       const total = entry.results.total;
       const globalAvg = Calculator.AVERAGES.global;
@@ -257,16 +257,16 @@ const Achievements = (() => {
     }
 
     // Actions component (0-25 points)
-    const achievements = Storage.get(Storage.KEYS.ACHIEVEMENTS);
+    const achievements = AppStorage.get(AppStorage.KEYS.ACHIEVEMENTS);
     const completedTips = (achievements.completedTips || []).length;
     score += Math.min(25, completedTips * 2.5);
 
     // Streak component (0-15 points)
-    const streaks = Storage.get(Storage.KEYS.STREAKS);
+    const streaks = AppStorage.get(AppStorage.KEYS.STREAKS);
     score += Math.min(15, streaks.current * 1.5);
 
     // Bonus for challenges
-    const challenges = Storage.get(Storage.KEYS.CHALLENGES);
+    const challenges = AppStorage.get(AppStorage.KEYS.CHALLENGES);
     const completedChallenges = Object.values(challenges).filter((c) => c.completed).length;
     score += completedChallenges * 2;
 
@@ -292,7 +292,7 @@ const Achievements = (() => {
    * @returns {Array<Object>} Newly unlocked achievements
    */
   function checkForNewAchievements() {
-    const data = Storage.get(Storage.KEYS.ACHIEVEMENTS);
+    const data = AppStorage.get(AppStorage.KEYS.ACHIEVEMENTS);
     if (!data.unlocked) data.unlocked = {};
 
     const newlyUnlocked = [];
@@ -313,7 +313,7 @@ const Achievements = (() => {
     }
 
     if (newlyUnlocked.length > 0) {
-      Storage.set(Storage.KEYS.ACHIEVEMENTS, data);
+      AppStorage.set(AppStorage.KEYS.ACHIEVEMENTS, data);
 
       // Show celebration for each new achievement
       newlyUnlocked.forEach((a, i) => {
@@ -335,13 +335,13 @@ const Achievements = (() => {
    * @param {string} challengeId - Challenge ID
    */
   function startChallenge(challengeId) {
-    const challenges = Storage.get(Storage.KEYS.CHALLENGES);
+    const challenges = AppStorage.get(AppStorage.KEYS.CHALLENGES);
     challenges[challengeId] = {
       startedAt: new Date().toISOString(),
       completed: false,
       progress: 0,
     };
-    Storage.set(Storage.KEYS.CHALLENGES, challenges);
+    AppStorage.set(AppStorage.KEYS.CHALLENGES, challenges);
   }
 
   /**
@@ -349,11 +349,11 @@ const Achievements = (() => {
    * @param {string} challengeId - Challenge ID
    */
   function completeChallenge(challengeId) {
-    const challenges = Storage.get(Storage.KEYS.CHALLENGES);
+    const challenges = AppStorage.get(AppStorage.KEYS.CHALLENGES);
     if (challenges[challengeId]) {
       challenges[challengeId].completed = true;
       challenges[challengeId].completedAt = new Date().toISOString();
-      Storage.set(Storage.KEYS.CHALLENGES, challenges);
+      AppStorage.set(AppStorage.KEYS.CHALLENGES, challenges);
       Utils.showToast('🎉 Challenge Completed!', 'You earned bonus Eco Score points!', '🏆');
       Utils.showConfetti(30);
     }
@@ -369,7 +369,7 @@ const Achievements = (() => {
 
     const ecoScore = calculateEcoScore();
     const level = getLevel(ecoScore);
-    const streaks = Storage.get(Storage.KEYS.STREAKS);
+    const streaks = AppStorage.get(AppStorage.KEYS.STREAKS);
 
     // Layout
     const layout = Utils.createElement('div', { className: 'achievements-layout stagger-children' });
@@ -491,7 +491,7 @@ const Achievements = (() => {
       }, '🏆 Achievements')
     );
 
-    const unlockedData = Storage.get(Storage.KEYS.ACHIEVEMENTS).unlocked || {};
+    const unlockedData = AppStorage.get(AppStorage.KEYS.ACHIEVEMENTS).unlocked || {};
     const unlockedCount = Object.keys(unlockedData).length;
 
     achievementsSection.appendChild(
@@ -537,7 +537,7 @@ const Achievements = (() => {
     );
 
     const challengeList = Utils.createElement('div', { className: 'challenge-list stagger-children' });
-    const userChallenges = Storage.get(Storage.KEYS.CHALLENGES);
+    const userChallenges = AppStorage.get(AppStorage.KEYS.CHALLENGES);
 
     CHALLENGE_DEFS.forEach((challenge) => {
       const userChallenge = userChallenges[challenge.id];
