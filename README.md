@@ -29,7 +29,6 @@ EcoTrack empowers users to make sustainable lifestyle adjustments by providing p
 - **💡 Personalized Insights:** Rule-based engine offers dynamic tips based on your specific lifestyle.
 - **🏆 Gamification & Achievements:** Earn badges, streaks, and maintain a high Eco Score.
 - **🌓 Dark Mode Support:** Seamless transition based on your system preferences.
-- **🔐 Privacy First:** Everything is stored safely on your device. No backend, no trackers.
 
 ---
 
@@ -98,7 +97,6 @@ Designed to achieve full **WCAG 2.1 AA** compliance:
 - **Keyboard Navigation**: Press `Alt + 1` (Dashboard), `Alt + 2` (Calculator), `Alt + 3` (Insights), or `Alt + 4` (Achievements) to jump sections.
 - **Screen Reader Announcements**: Using ARIA Live Region alerts when sections shift, goals are marked, or challenges start.
 - **Modal Focus Traps**: Tabbing loops inside the onboarding popup to avoid key leaks.
-- **High-Contrast Safe**: Detects system-level forced contrast schemas and switches styling automatically.
 - **Prefers-Reduced-Motion**: Respects device settings to disable visual confetti and animations.
 
 ---
